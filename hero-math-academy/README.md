@@ -7,7 +7,7 @@ A maths game for primary students (Years 1–6). Open `index.html` in any web br
 - **Players**: each student makes a profile with a name, a colour and their school year. They start at the first level for that year, and easier levels stay open for practice.
 - **Levels**: there are 36 levels, 6 per year. Answer 3 questions right to pass a level. A wrong answer shows the right answer and a hint, and the student keeps the stars they already have.
 - **Heroes**: every level passed unlocks a hero card (36 in all).
-- **Villain battles**: after every 3 levels there is a speed battle. Each right answer hits the villain. Battles get longer and need more hits each year: Year 1 is 3 hits in 1 minute, then +1 hit and +30 seconds per year, up to Year 6 at 8 hits in 3½ minutes. Beating a villain unlocks a rare hero (12 in all) and opens the next level. If time runs out, the student can try again straight away or practise first.
+- **Villain battles**: after every 3 levels there is a speed battle. Each right answer hits the villain. Battles get longer and need more hits each year: Year 1 is 3 hits in 1 minute, then +1 hit and +30 seconds per year, up to Year 5 at 7 hits in 3 minutes. Year 6 battles need 8 hits in 5 minutes, because their questions take longer. Beating a villain unlocks a rare hero (12 in all) and opens the next level. If time runs out, the student can try again straight away or practise first.
 - **Help for young players**: dot pictures for small sums, and a "Read it to me" button that reads the question aloud.
 - **Sound**: sound effects with an on/off button.
 - **Progress page**: for teachers and parents. It shows each player's level, accuracy, heroes and villains beaten. You can also move a player up to a year or delete a profile there.

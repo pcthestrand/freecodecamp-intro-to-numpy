@@ -762,10 +762,11 @@ function showModal(html){$('#modal').innerHTML=html;$('#overlay').hidden=false;c
 function closeModal(){$('#overlay').hidden=true;$('#modal').innerHTML='';}
 
 /* ---------- villain battle ---------- */
-// Each school year adds 1 hit and 30 seconds: Year 1 = 3 hits in 1:00 ... Year 6 = 8 hits in 3:30.
+// Each school year adds 1 hit and 30 seconds: Year 1 = 3 hits in 1:00 ... Year 5 = 7 hits in 3:00.
+// Year 6 gets 5:00 because its long multiplying and dividing take longer.
 const battleYear=k=>yearOf(3*k);
 const battleHits=k=>battleYear(k)+2;
-const battleMs=k=>(battleYear(k)+1)*30000;
+const battleMs=k=>battleYear(k)===6?300000:(battleYear(k)+1)*30000;
 const clockText=ms=>{const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
 const timeWords=ms=>{const m=ms/60000;return m===1?'1 minute':m%1?`${Math.floor(m)}½ minutes`:`${m} minutes`;};
 let B=null;

@@ -383,18 +383,18 @@ const RARE_HEROES=[
   H('Phoenix',{bg:'#C8102E',suit:'#F4B400',skin:SK[0],hair:'#E8292F',hs:'long',eyes:'dots',b:['glow:#FFC93C']}),
 ];
 const VILLAINS=[
-  H('Loki',{hp:10,line:'has used tricks to swap all the numbers in the city!',bg:'#2BB673',suit:'#2E7D32',skin:SK[0],hair:'#1D1D1D',hs:'long',eyes:'dots',brows:1,o:['horns:#F4B400']}),
-  H('Green Goblin',{hp:10,line:'is throwing pumpkin bombs at the school!',bg:'#F28C28',suit:'#2E7D32',skin:'#5DBB4A',eyes:'slit',eyeC:'#FFE66D',brows:1,smile:1,o:['goblinHat:#6A2C91']}),
-  H('Doctor Octopus',{hp:12,line:'has grabbed the bank with his metal arms!',bg:'#F4B400',suit:'#2E7D32',skin:SK[0],hair:'#3A2A1E',hs:'short',eyes:'dots',brows:1,b:['tentacles'],o:['goggles:#2B2B2B']}),
-  H('Mysterio',{hp:12,line:'is hiding the answers behind green smoke!',bg:'#9B5DE5',suit:'#2E7D32',head:'#9BE27A',style:'full',b:['cape:#6A2C91'],o:['bowl']}),
-  H('Venom',{hp:12,line:'is swinging through the city making a mess!',bg:'#5BC0EB',suit:'#141414',style:'full',eyes:'lens',o:['fangs','spider:#F5F5F5']}),
-  H('Red Skull',{hp:12,line:'is trying to steal the glowing cube!',bg:'#3D4A3A',suit:'#1F1F1F',skin:'#C8102E',u:['skull']}),
-  H('Ultron',{hp:12,line:'has sent a robot army to the playground!',bg:'#C8102E',suit:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#FF5A5A',brows:1,u:['faceplate:#7A828C']}),
-  H('Killmonger',{hp:12,line:'wants to take the throne of Wakanda!',bg:'#E8292F',suit:'#C9A227',style:'full',eyes:'lens',b:['ears:#C9A227'],o:['necklace:#141414']}),
-  H('Hela',{hp:10,line:'is marching on Asgard with her army!',bg:'#2BB673',suit:'#1F4D2E',skin:'#E6E6E6',eyes:'dots',brows:1,u:['darkeyes'],o:['antlers']}),
-  H('Doctor Doom',{hp:10,line:'has locked the city behind a magic shield!',bg:'#F28C28',suit:'#2E7D32',head:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#141414',b:['hood:#2E7D32']}),
-  H('Galactus',{hp:10,line:'is hungry and wants to eat the planet!',bg:'#5BC0EB',suit:'#6A2C91',skin:'#E0C3A8',head:'#6A2C91',style:'cowl',eyes:'dots',brows:1,o:['galHelm:#6A2C91']}),
-  H('Thanos',{hp:10,line:'is collecting the Infinity Stones. Stop him!',bg:'#C8102E',suit:'#F4B400',skin:'#8E6BB8',eyes:'dots',brows:1,u:['chin']}),
+  H('Loki',{hp:3,line:'has used tricks to swap all the numbers in the city!',bg:'#2BB673',suit:'#2E7D32',skin:SK[0],hair:'#1D1D1D',hs:'long',eyes:'dots',brows:1,o:['horns:#F4B400']}),
+  H('Green Goblin',{hp:3,line:'is throwing pumpkin bombs at the school!',bg:'#F28C28',suit:'#2E7D32',skin:'#5DBB4A',eyes:'slit',eyeC:'#FFE66D',brows:1,smile:1,o:['goblinHat:#6A2C91']}),
+  H('Doctor Octopus',{hp:3,line:'has grabbed the bank with his metal arms!',bg:'#F4B400',suit:'#2E7D32',skin:SK[0],hair:'#3A2A1E',hs:'short',eyes:'dots',brows:1,b:['tentacles'],o:['goggles:#2B2B2B']}),
+  H('Mysterio',{hp:3,line:'is hiding the answers behind green smoke!',bg:'#9B5DE5',suit:'#2E7D32',head:'#9BE27A',style:'full',b:['cape:#6A2C91'],o:['bowl']}),
+  H('Venom',{hp:3,line:'is swinging through the city making a mess!',bg:'#5BC0EB',suit:'#141414',style:'full',eyes:'lens',o:['fangs','spider:#F5F5F5']}),
+  H('Red Skull',{hp:3,line:'is trying to steal the glowing cube!',bg:'#3D4A3A',suit:'#1F1F1F',skin:'#C8102E',u:['skull']}),
+  H('Ultron',{hp:3,line:'has sent a robot army to the playground!',bg:'#C8102E',suit:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#FF5A5A',brows:1,u:['faceplate:#7A828C']}),
+  H('Killmonger',{hp:3,line:'wants to take the throne of Wakanda!',bg:'#E8292F',suit:'#C9A227',style:'full',eyes:'lens',b:['ears:#C9A227'],o:['necklace:#141414']}),
+  H('Hela',{hp:3,line:'is marching on Asgard with her army!',bg:'#2BB673',suit:'#1F4D2E',skin:'#E6E6E6',eyes:'dots',brows:1,u:['darkeyes'],o:['antlers']}),
+  H('Doctor Doom',{hp:3,line:'has locked the city behind a magic shield!',bg:'#F28C28',suit:'#2E7D32',head:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#141414',b:['hood:#2E7D32']}),
+  H('Galactus',{hp:3,line:'is hungry and wants to eat the planet!',bg:'#5BC0EB',suit:'#6A2C91',skin:'#E0C3A8',head:'#6A2C91',style:'cowl',eyes:'dots',brows:1,o:['galHelm:#6A2C91']}),
+  H('Thanos',{hp:3,line:'is collecting the Infinity Stones. Stop him!',bg:'#C8102E',suit:'#F4B400',skin:'#8E6BB8',eyes:'dots',brows:1,u:['chin']}),
 ];
 const HERO_BY_ID={};
 LEVEL_HEROES.forEach((h,i)=>{h.id='h'+(i+1);h.level=i+1;HERO_BY_ID[h.id]=h;});
@@ -857,7 +857,7 @@ function endBattle(won){
     P.lost++;save();SFX.lose();
     const hits=B.max-B.hp;
     showModal(`<div class="boom red">Time's up!</div>
-      <p>${esc(V.name)} got away this time. You landed <b>${hits} of ${B.max}</b> hits${B.max-hits<=3?'. So close!':'.'}</p>
+      <p>${esc(V.name)} got away this time. You landed <b>${hits} of ${B.max}</b> hits${B.max-hits===1?'. So close!':'.'}</p>
       <p>Heroes train and try again. You can fight again now, or practise Levels ${3*k-2} to ${3*k} first.</p>
       <div class="row"><button class="btn red" data-act="battle" data-k="${k}">Try again</button><button class="btn white" data-act="toMap">Practise first</button></div>`);
   }

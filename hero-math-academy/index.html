@@ -383,18 +383,18 @@ const RARE_HEROES=[
   H('Phoenix',{bg:'#C8102E',suit:'#F4B400',skin:SK[0],hair:'#E8292F',hs:'long',eyes:'dots',b:['glow:#FFC93C']}),
 ];
 const VILLAINS=[
-  H('Loki',{hp:3,line:'has used tricks to swap all the numbers in the city!',bg:'#2BB673',suit:'#2E7D32',skin:SK[0],hair:'#1D1D1D',hs:'long',eyes:'dots',brows:1,o:['horns:#F4B400']}),
-  H('Green Goblin',{hp:3,line:'is throwing pumpkin bombs at the school!',bg:'#F28C28',suit:'#2E7D32',skin:'#5DBB4A',eyes:'slit',eyeC:'#FFE66D',brows:1,smile:1,o:['goblinHat:#6A2C91']}),
-  H('Doctor Octopus',{hp:3,line:'has grabbed the bank with his metal arms!',bg:'#F4B400',suit:'#2E7D32',skin:SK[0],hair:'#3A2A1E',hs:'short',eyes:'dots',brows:1,b:['tentacles'],o:['goggles:#2B2B2B']}),
-  H('Mysterio',{hp:3,line:'is hiding the answers behind green smoke!',bg:'#9B5DE5',suit:'#2E7D32',head:'#9BE27A',style:'full',b:['cape:#6A2C91'],o:['bowl']}),
-  H('Venom',{hp:3,line:'is swinging through the city making a mess!',bg:'#5BC0EB',suit:'#141414',style:'full',eyes:'lens',o:['fangs','spider:#F5F5F5']}),
-  H('Red Skull',{hp:3,line:'is trying to steal the glowing cube!',bg:'#3D4A3A',suit:'#1F1F1F',skin:'#C8102E',u:['skull']}),
-  H('Ultron',{hp:3,line:'has sent a robot army to the playground!',bg:'#C8102E',suit:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#FF5A5A',brows:1,u:['faceplate:#7A828C']}),
-  H('Killmonger',{hp:3,line:'wants to take the throne of Wakanda!',bg:'#E8292F',suit:'#C9A227',style:'full',eyes:'lens',b:['ears:#C9A227'],o:['necklace:#141414']}),
-  H('Hela',{hp:3,line:'is marching on Asgard with her army!',bg:'#2BB673',suit:'#1F4D2E',skin:'#E6E6E6',eyes:'dots',brows:1,u:['darkeyes'],o:['antlers']}),
-  H('Doctor Doom',{hp:3,line:'has locked the city behind a magic shield!',bg:'#F28C28',suit:'#2E7D32',head:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#141414',b:['hood:#2E7D32']}),
-  H('Galactus',{hp:3,line:'is hungry and wants to eat the planet!',bg:'#5BC0EB',suit:'#6A2C91',skin:'#E0C3A8',head:'#6A2C91',style:'cowl',eyes:'dots',brows:1,o:['galHelm:#6A2C91']}),
-  H('Thanos',{hp:3,line:'is collecting the Infinity Stones. Stop him!',bg:'#C8102E',suit:'#F4B400',skin:'#8E6BB8',eyes:'dots',brows:1,u:['chin']}),
+  H('Loki',{line:'has used tricks to swap all the numbers in the city!',bg:'#2BB673',suit:'#2E7D32',skin:SK[0],hair:'#1D1D1D',hs:'long',eyes:'dots',brows:1,o:['horns:#F4B400']}),
+  H('Green Goblin',{line:'is throwing pumpkin bombs at the school!',bg:'#F28C28',suit:'#2E7D32',skin:'#5DBB4A',eyes:'slit',eyeC:'#FFE66D',brows:1,smile:1,o:['goblinHat:#6A2C91']}),
+  H('Doctor Octopus',{line:'has grabbed the bank with his metal arms!',bg:'#F4B400',suit:'#2E7D32',skin:SK[0],hair:'#3A2A1E',hs:'short',eyes:'dots',brows:1,b:['tentacles'],o:['goggles:#2B2B2B']}),
+  H('Mysterio',{line:'is hiding the answers behind green smoke!',bg:'#9B5DE5',suit:'#2E7D32',head:'#9BE27A',style:'full',b:['cape:#6A2C91'],o:['bowl']}),
+  H('Venom',{line:'is swinging through the city making a mess!',bg:'#5BC0EB',suit:'#141414',style:'full',eyes:'lens',o:['fangs','spider:#F5F5F5']}),
+  H('Red Skull',{line:'is trying to steal the glowing cube!',bg:'#3D4A3A',suit:'#1F1F1F',skin:'#C8102E',u:['skull']}),
+  H('Ultron',{line:'has sent a robot army to the playground!',bg:'#C8102E',suit:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#FF5A5A',brows:1,u:['faceplate:#7A828C']}),
+  H('Killmonger',{line:'wants to take the throne of Wakanda!',bg:'#E8292F',suit:'#C9A227',style:'full',eyes:'lens',b:['ears:#C9A227'],o:['necklace:#141414']}),
+  H('Hela',{line:'is marching on Asgard with her army!',bg:'#2BB673',suit:'#1F4D2E',skin:'#E6E6E6',eyes:'dots',brows:1,u:['darkeyes'],o:['antlers']}),
+  H('Doctor Doom',{line:'has locked the city behind a magic shield!',bg:'#F28C28',suit:'#2E7D32',head:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#141414',b:['hood:#2E7D32']}),
+  H('Galactus',{line:'is hungry and wants to eat the planet!',bg:'#5BC0EB',suit:'#6A2C91',skin:'#E0C3A8',head:'#6A2C91',style:'cowl',eyes:'dots',brows:1,o:['galHelm:#6A2C91']}),
+  H('Thanos',{line:'is collecting the Infinity Stones. Stop him!',bg:'#C8102E',suit:'#F4B400',skin:'#8E6BB8',eyes:'dots',brows:1,u:['chin']}),
 ];
 const HERO_BY_ID={};
 LEVEL_HEROES.forEach((h,i)=>{h.id='h'+(i+1);h.level=i+1;HERO_BY_ID[h.id]=h;});
@@ -762,7 +762,12 @@ function showModal(html){$('#modal').innerHTML=html;$('#overlay').hidden=false;c
 function closeModal(){$('#overlay').hidden=true;$('#modal').innerHTML='';}
 
 /* ---------- villain battle ---------- */
-const BATTLE_MS=180000;
+// Each school year adds 1 hit and 30 seconds: Year 1 = 3 hits in 1:00 ... Year 6 = 8 hits in 3:30.
+const battleYear=k=>yearOf(3*k);
+const battleHits=k=>battleYear(k)+2;
+const battleMs=k=>(battleYear(k)+1)*30000;
+const clockText=ms=>{const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
+const timeWords=ms=>{const m=ms/60000;return m===1?'1 minute':m%1?`${Math.floor(m)}½ minutes`:`${m} minutes`;};
 let B=null;
 function ownedHeroes(){return P.heroes.map(id=>HERO_BY_ID[id]).filter(Boolean);}
 function battleIntro(k){
@@ -776,7 +781,7 @@ function battleIntro(k){
     <div class="panel stack">
       <div class="intro">${card(V,{kind:'villain'})}
         <div><h3 class="alert">Villain alert!</h3><p><b>${esc(V.name)}</b> ${esc(V.line)}</p>
-        <p>Get <b>${V.hp} answers right</b> in <b>3 minutes</b> to win. A wrong answer only costs time.</p></div></div>
+        <p>Get <b>${battleHits(k)} answers right</b> in <b>${timeWords(battleMs(k))}</b> to win. A wrong answer only costs time.</p></div></div>
       <div><h3 class="sect-title">Choose your hero</h3>
         ${own.length?`<div class="picker" id="picker">${own.map(h=>`<button class="pick" data-act="pickHero" data-id="${h.id}" aria-pressed="${h.id===sel}">${card(h)}</button>`).join('')}</div>`:`<p class="muted">Spider-Man will help you this time.</p>`}</div>
       <div><button class="btn red big" data-act="startBattle">Start the battle!</button></div>
@@ -785,11 +790,11 @@ function battleIntro(k){
 }
 function startBattle(){
   const k=B.k,V=VILLAINS[k-1],hero=HERO_BY_ID[B.heroId]||LEVEL_HEROES[0];
-  B={k,heroId:hero.id,hp:V.hp,max:V.hp,end:Date.now()+BATTLE_MS,lock:false,q:null,running:true,iv:null};
+  B={k,heroId:hero.id,hp:battleHits(k),max:battleHits(k),ms:battleMs(k),end:Date.now()+battleMs(k),lock:false,q:null,running:true,iv:null};
   $('#s-battle').innerHTML=`
     <div class="topbar"><button class="btn white small" data-act="quitBattle">← Leave</button>
       <div class="titles"><h2>${esc(hero.name)} vs ${esc(V.name)}</h2></div>${muteBtn()}</div>
-    <div class="timer" id="timer"><span class="clock" id="clock">3:00</span><div class="bar"><i id="tfill" style="width:100%"></i></div></div>
+    <div class="timer" id="timer"><span class="clock" id="clock">${clockText(battleMs(k))}</span><div class="bar"><i id="tfill" style="width:100%"></i></div></div>
     <div class="panel arena">
       <div class="fighter"><div class="art" id="fHero">${art(hero)}</div><div class="fname">${esc(hero.name)}</div></div>
       <div class="vs">VS</div>
@@ -814,9 +819,9 @@ function battleQ(){
 function tickBattle(){
   if(!B||!B.running)return;
   const rem=Math.max(0,B.end-Date.now()),s=Math.ceil(rem/1000);
-  $('#clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-  $('#tfill').style.width=(100*rem/BATTLE_MS)+'%';
-  $('#timer').classList.toggle('low',rem<30000);
+  $('#clock').textContent=clockText(rem);
+  $('#tfill').style.width=(100*rem/B.ms)+'%';
+  $('#timer').classList.toggle('low',rem<Math.min(30000,B.ms/4));
   if(rem<=0)endBattle(false);
 }
 function restartAnim(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}

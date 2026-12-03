@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hero Math Academy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800;900&display=swap">
+<style>
+/* Layout: a comic-book page. One bold blue halftone sky, cream panels with ink outlines and offset shadows. Single committed look. */
+:root{
+  --ink:#141414; --paper:#FFFDF6; --sky:#1F5FD6; --sky-deep:#163F9A;
+  --red:#E8292F; --yellow:#FFC93C; --green:#1F9D5C; --grey:#C9CED8; --muted:#4E5566; --line:#E4E0D2;
+  --display:'Bangers','Impact','Arial Black',sans-serif;
+  --body:'Nunito','Trebuchet MS',system-ui,sans-serif;
+  color-scheme:light;
+}
+html,body{min-height:100%}
+body{margin:0;font-family:var(--body);font-weight:700;font-size:16px;color:var(--ink);
+  background-color:var(--sky);
+  background-image:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 1.9px);
+  background-size:16px 16px}
+.app{max-width:920px;margin:0 auto;padding-block:16px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:20px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--display);font-size:1.35rem;letter-spacing:.05em;line-height:1.1;color:var(--ink);background:var(--yellow);
+  border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:.5rem 1.1rem;cursor:pointer;
+  transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.green{background:var(--green);color:#fff}
+.btn.white{background:var(--paper)}
+.btn.small{font-size:1.05rem;padding:.32rem .7rem;box-shadow:3px 3px 0 var(--ink)}
+.btn.big{font-size:1.8rem;padding:.6rem 1.6rem}
+.btn svg{width:1.1em;height:1.1em;flex:none}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.linkbtn{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font-weight:800;padding:6px}
+.white-text{color:#fff}
+.muted{color:var(--muted)}
+
+/* Title */
+.masthead{text-align:center;padding:18px 0 26px}
+.logo{font-family:var(--display);font-size:clamp(3rem,11vw,5.6rem);line-height:.9;color:var(--yellow);
+  -webkit-text-stroke:2.5px var(--ink);text-shadow:6px 6px 0 var(--ink);transform:rotate(-2deg);letter-spacing:.03em}
+.tagline{color:#fff;font-size:1.1rem;margin-top:18px;text-shadow:0 2px 0 var(--sky-deep)}
+.sect-title{font-size:1.9rem}
+
+/* Profiles */
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:14px}
+.pcard{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;
+  box-shadow:4px 4px 0 var(--ink);padding:12px;cursor:pointer;min-width:0}
+.pcard:hover{background:#FFF4CC}
+.pcard .pinfo{min-width:0}
+.pcard .pname{font-family:var(--display);font-size:1.5rem;letter-spacing:.04em;overflow-wrap:anywhere;line-height:1}
+.pcard .pmeta{font-size:.85rem;color:var(--muted)}
+.pnew{border-style:dashed;justify-content:center;font-family:var(--display);font-size:1.4rem;background:transparent}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;
+  font-family:var(--display);font-size:1.7rem;color:#fff;-webkit-text-stroke:1px var(--ink)}
+.empty{color:var(--muted);padding:8px 0}
+
+/* New player form */
+.field{display:flex;flex-direction:column;gap:8px}
+.field label,.flabel{font-weight:900;font-size:1.05rem}
+.input{font:inherit;font-size:1.3rem;padding:10px 12px;border:3px solid var(--ink);border-radius:10px;background:#fff;max-width:340px;width:100%;box-sizing:border-box}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:3px solid var(--ink);border-radius:10px;background:#fff;padding:8px 12px;cursor:pointer;font-weight:900;font-size:1.05rem}
+.chip[aria-pressed="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+.swatch{width:42px;height:42px;border-radius:50%;border:3px solid var(--ink);cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink)}
+.err{color:var(--red);font-weight:900}
+
+/* Map */
+.mhead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.mwho{display:flex;gap:12px;align-items:center;min-width:0}
+.mwho h2{font-size:2rem;line-height:1;overflow-wrap:anywhere}
+.mwho .pmeta{color:var(--muted)}
+.year{margin-top:26px}
+.yhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.yhead h2{font-size:2.2rem;color:var(--yellow);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+.yhead p{color:#fff;font-size:.95rem}
+.path{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 10px}
+@media (max-width:640px){.path{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;min-width:0}
+.node:disabled{cursor:not-allowed}
+.disc{width:100%;max-width:84px;aspect-ratio:1;border:3px solid var(--ink);border-radius:50%;background:var(--yellow);
+  box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:1.9rem;
+  overflow:hidden;position:relative;box-sizing:border-box}
+.disc svg{width:100%;height:100%;display:block}
+.node.villain .disc{border-radius:14px;background:var(--red)}
+.node.done .disc{background:var(--green)}
+.node.locked .disc{background:var(--grey);color:#7C8394;box-shadow:none}
+.node.locked .disc svg{filter:brightness(0);opacity:.35}
+.node.current .disc{animation:pulse 1.3s ease-in-out infinite}
+.tick{position:absolute;right:2px;bottom:2px;width:24px;height:24px;border-radius:50%;background:var(--green);border:2px solid var(--ink);
+  display:grid;place-items:center;color:#fff;font-size:15px;font-family:var(--body);font-weight:900}
+.ko{position:absolute;inset:auto 0 6px;margin:auto;width:max-content;background:var(--yellow);border:2px solid var(--ink);
+  font-family:var(--display);font-size:1rem;padding:0 6px;transform:rotate(-10deg)}
+.lab{font-size:.74rem;line-height:1.15;text-align:center;color:#fff;text-shadow:0 1px 0 var(--sky-deep);overflow-wrap:anywhere}
+.lab b{display:block;font-family:var(--display);font-weight:400;font-size:1rem;letter-spacing:.04em}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08);box-shadow:3px 3px 0 var(--ink),0 0 0 6px rgba(255,255,255,.55)}}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.titles{flex:1;min-width:160px;color:#fff}
+.titles h2{font-size:2.2rem;line-height:1;color:var(--yellow);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+.titles .sub{font-size:.95rem;margin-top:4px}
+.stars{display:flex;gap:6px}
+.stars svg{width:38px;height:38px}
+
+/* Question */
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:22px 16px;text-align:center;
+  font-size:clamp(2rem,8vw,3.4rem);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15;overflow-wrap:anywhere;position:relative}
+.bubble::after{content:"";position:absolute;left:46px;bottom:-19px;width:26px;height:26px;background:#fff;
+  border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewX(30deg) rotate(45deg)}
+.qtools{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.pics{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-top:12px}
+.pics:empty{display:none}
+.dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.five{display:flex;gap:3px}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:var(--red);position:relative}
+.dot.b{background:#2B6CF0}
+.dot.x{opacity:.4}
+.dot.x::after{content:"";position:absolute;left:-4px;right:-4px;top:7px;height:3px;background:var(--ink);transform:rotate(-40deg)}
+.pics .op{font-size:2rem;font-weight:900}
+.rows{display:flex;flex-direction:column;gap:6px;align-items:center}
+.pcap{width:100%;text-align:center;color:var(--muted);font-size:.95rem}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.ans{font-family:var(--body);font-weight:900;font-size:clamp(1.6rem,6vw,2.4rem);padding:16px 8px;background:var(--paper);
+  border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;
+  transition:transform .08s,box-shadow .08s;min-width:0;overflow-wrap:anywhere}
+.ans:hover{background:#FFF4CC}
+.ans:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.ans.right{background:var(--green);color:#fff}
+.ans.wrong{background:var(--red);color:#fff}
+.ans.dim{opacity:.45}
+.ans .k{display:block;font-size:.8rem;color:var(--muted);font-weight:800}
+.ans.right .k,.ans.wrong .k{color:#fff}
+.feedback{margin-top:18px;border:3px solid var(--ink);border-radius:14px;padding:14px 16px;background:#FFF4CC;display:flex;flex-direction:column;gap:10px}
+.feedback.good{background:#DDF5E6}
+.feedback h3{font-size:1.7rem}
+.feedback p{font-size:1.1rem;line-height:1.45}
+.note{color:#fff;text-align:center;margin-top:16px;font-size:.95rem}
+
+/* Cards */
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:8px;
+  display:flex;flex-direction:column;gap:6px;align-items:center;min-width:0;position:relative;box-sizing:border-box}
+.card .art{width:100%;aspect-ratio:1;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#DFE3EA}
+.card .art svg{display:block;width:100%;height:100%}
+.card .cname{font-family:var(--display);font-size:1.15rem;letter-spacing:.04em;text-align:center;line-height:1}
+.card .csub{font-size:.75rem;color:var(--muted);text-align:center;line-height:1.2}
+.card.rare{background:linear-gradient(140deg,#FFF0B8,#FFC93C)}
+.card.villain{background:#FFD9D6}
+.card.locked .art svg{filter:brightness(0);opacity:.35}
+.tagrare{position:absolute;top:-10px;right:-8px;background:var(--red);color:#fff;border:2px solid var(--ink);font-family:var(--display);
+  font-size:.9rem;padding:1px 7px;border-radius:8px;transform:rotate(6deg);letter-spacing:.05em}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px}
+.reveal{width:min(230px,70vw);margin:6px auto 4px;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.reveal .cname{font-size:1.6rem}
+@keyframes pop{0%{transform:scale(.2) rotate(-14deg);opacity:0}100%{transform:none;opacity:1}}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(8,22,70,.72);display:flex;align-items:center;justify-content:center;z-index:50;overflow:auto;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal{max-width:460px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;box-sizing:border-box;margin:auto}
+.boom{font-family:var(--display);font-size:clamp(2.2rem,9vw,3rem);line-height:1;color:var(--yellow);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+.boom.red{color:var(--red)}
+.modal p{font-size:1.1rem;line-height:1.4}
+.modal .row{justify-content:center}
+
+/* Battle */
+.timer{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:14px}
+.timer .clock{font-family:var(--display);font-size:2.2rem;min-width:4.2ch;color:var(--yellow);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:20px;border:3px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;box-sizing:border-box}
+.bar>i{display:block;height:100%;background:var(--yellow);transition:width .25s linear}
+.timer.low .bar>i{background:var(--red)}
+.timer.low .clock{color:var(--red);animation:pulse 1s infinite}
+.arena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin-bottom:18px}
+.fighter{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.fighter .art{width:min(160px,100%);aspect-ratio:1;border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);position:relative}
+.fighter .art svg{display:block;width:100%;height:100%}
+.fname{font-family:var(--display);font-size:1.4rem;text-align:center;line-height:1}
+.hp{width:min(160px,100%);flex:none;height:18px}
+.hp>i{background:var(--red)}
+.hpnum{font-size:.9rem;color:var(--muted);text-align:center}
+.vs{font-family:var(--display);font-size:2.6rem;color:var(--red);-webkit-text-stroke:1.5px var(--ink)}
+.pow{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:2.4rem;color:var(--yellow);
+  -webkit-text-stroke:2px var(--ink);text-shadow:3px 3px 0 var(--ink);pointer-events:none;opacity:0}
+.pow.go{animation:powgo .6s ease-out}
+@keyframes powgo{0%{opacity:0;transform:scale(.3) rotate(-15deg)}30%{opacity:1;transform:scale(1.25) rotate(-8deg)}100%{opacity:0;transform:scale(1.4) rotate(-8deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px) rotate(-3deg)}40%{transform:translateX(8px) rotate(3deg)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+.bmsg{min-height:1.6em;text-align:center;font-weight:900;font-size:1.15rem;margin-top:12px}
+.bmsg.bad{color:var(--red)}
+.bmsg.good{color:var(--green)}
+.intro{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:560px){.intro{grid-template-columns:1fr}.intro .card{width:180px;margin:0 auto}}
+.alert{font-size:2.3rem;color:var(--red)}
+.intro p{font-size:1.1rem;line-height:1.45;margin-top:6px}
+.picker{display:flex;gap:12px;overflow-x:auto;padding:8px 4px 14px;scroll-snap-type:x proximity}
+.pick{flex:0 0 96px;background:none;border:0;padding:0;cursor:pointer;scroll-snap-align:start}
+.pick[aria-pressed="true"] .card{background:#DDF5E6;box-shadow:0 0 0 4px var(--green),4px 4px 0 var(--ink)}
+.pick .card .cname{font-size:.95rem}
+
+/* Teacher table */
+.twrap{overflow-x:auto;margin-top:12px;border:3px solid var(--ink);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:10px 12px;border-bottom:2px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{font-family:var(--display);font-weight:400;font-size:1.1rem;letter-spacing:.04em;background:#FFF4CC}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.acc{display:inline-block;padding:2px 8px;border-radius:999px;border:2px solid var(--ink);font-weight:900}
+.acc.hi{background:#C9F0D8}.acc.mid{background:#FFE9A8}.acc.lo{background:#FFD0CC}
+select.input{font-size:1rem;padding:4px 6px;width:auto}
+
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <section id="s-profiles"></section>
+  <section id="s-new" hidden></section>
+  <section id="s-map" hidden></section>
+  <section id="s-level" hidden></section>
+  <section id="s-battle" hidden></section>
+  <section id="s-collection" hidden></section>
+  <section id="s-teacher" hidden></section>
+</main>
+<div class="overlay" id="overlay" hidden><div class="panel modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<noscript><p style="color:#fff;text-align:center">Hero Math Academy needs JavaScript turned on.</p></noscript>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = n => n >= 1000 ? n.toLocaleString('en-US') : String(n);
+const yearOf = L => Math.ceil(L/6);
+const yearStart = Y => 6*(Y-1)+1;
+
+/* ---------- character art (original drawings) ---------- */
+const I = '#141414';
+const SK = ['#F6D2B4','#E0A97A','#B9784F','#7A4A2E'];
+function starPath(cx,cy,r){let d='';for(let i=0;i<10;i++){const rr=i%2?r*.45:r,an=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+(cx+rr*Math.cos(an)).toFixed(1)+' '+(cy+rr*Math.sin(an)).toFixed(1);}return d+'Z';}
+const TENT = 'M22 88Q2 72 8 48M78 88Q98 72 92 48M26 98Q6 98 3 82M74 98Q94 98 97 82';
+const CLAW = 'M76 76L90 50M81 78L96 53M86 81L100 58';
+const EX = {
+  web:(c=I)=>`<g stroke="${c}" stroke-width="1.3" fill="none" opacity=".75"><path d="M50 20V70M28 45H72M34 27L66 63M66 27L34 63"/><ellipse cx="50" cy="45" rx="9" ry="10"/><ellipse cx="50" cy="45" rx="16" ry="18"/></g>`,
+  spider:(c=I)=>`<g stroke="${c}" stroke-width="1.8" stroke-linecap="round"><path d="M50 84L42 79M50 84L58 79M50 88L42 94M50 88L58 94M50 86H41M50 86H59"/></g><ellipse cx="50" cy="86" rx="3" ry="5" fill="${c}"/>`,
+  faceplate:c=>`<path d="M32 38Q33 66 50 69Q67 66 68 38Q50 33 32 38Z" fill="${c}" stroke="${I}" stroke-width="2"/>`,
+  arc:()=>`<circle cx="50" cy="88" r="5.5" fill="#BFF6FF" stroke="${I}" stroke-width="2"/>`,
+  A:()=>`<text x="50" y="35" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" fill="#fff" stroke="${I}" stroke-width=".8">A</text>`,
+  wings:()=>`<path d="M28 40L16 31L19 39L13 40L28 46Z M72 40L84 31L81 39L87 40L72 46Z" fill="#fff" stroke="${I}" stroke-width="1.5" stroke-linejoin="round"/>`,
+  star:c=>`<path d="${starPath(50,88,8)}" fill="${c}" stroke="${I}" stroke-width="1.5"/>`,
+  cape:c=>`<path d="M8 104L20 66L80 66L92 104Z" fill="${c}" stroke="${I}" stroke-width="3"/>`,
+  hammer:()=>`<g transform="translate(80 72) rotate(25)"><rect x="-2.5" y="0" width="5" height="22" fill="#7A4A2E" stroke="${I}" stroke-width="1.5"/><rect x="-10" y="-9" width="20" height="11" rx="2" fill="#9AA3AD" stroke="${I}" stroke-width="2"/></g>`,
+  hourglass:()=>`<path d="M44 82H56L50 88L56 94H44L50 88Z" fill="#E8292F" stroke="${I}" stroke-width="1.2"/>`,
+  arrow:()=>`<path d="M68 104L90 60" stroke="${I}" stroke-width="2.5"/><path d="M90 60L83 62L88 68Z" fill="${I}"/><path d="M71 99l-6-1M72 96l-6-1" stroke="#E8292F" stroke-width="2"/>`,
+  tiara:c=>`<path d="M33 26Q50 16 67 26L61 29L50 22L39 29Z" fill="${c}" stroke="${I}" stroke-width="1.5"/>`,
+  goatee:c=>`<path d="M44 62Q50 74 56 62Q50 66 44 62Z" fill="${c}" stroke="${I}" stroke-width="1"/>`,
+  amulet:()=>`<circle cx="50" cy="86" r="6" fill="#F4B400" stroke="${I}" stroke-width="2"/><circle cx="50" cy="86" r="2.5" fill="#2BB673"/>`,
+  gem:()=>`<path d="M50 25L55 30L50 35L45 30Z" fill="#F4B400" stroke="${I}" stroke-width="1.5"/>`,
+  antenna:c=>`<path d="M41 22Q37 11 30 8M59 22Q63 11 70 8" stroke="${I}" stroke-width="2.5" fill="none"/><circle cx="30" cy="8" r="3" fill="${c}" stroke="${I}"/><circle cx="70" cy="8" r="3" fill="${c}" stroke="${I}"/>`,
+  wingsBack:c=>`<g fill="${c}" stroke="${I}" stroke-width="2" opacity=".9"><ellipse cx="20" cy="58" rx="13" ry="24" transform="rotate(-28 20 58)"/><ellipse cx="80" cy="58" rx="13" ry="24" transform="rotate(28 80 58)"/></g>`,
+  goggles:c=>`<path d="M47 45H53" stroke="${I}" stroke-width="3"/><circle cx="40" cy="45" r="7.5" fill="${c}" stroke="${I}" stroke-width="2.5"/><circle cx="60" cy="45" r="7.5" fill="${c}" stroke="${I}" stroke-width="2.5"/><circle cx="38" cy="43" r="2" fill="#fff" opacity=".7"/><circle cx="58" cy="43" r="2" fill="#fff" opacity=".7"/>`,
+  bolt:c=>`<path d="M53 78L44 90H50L46 101L58 87H52L56 78Z" fill="${c}" stroke="${I}" stroke-width="1.3" stroke-linejoin="round"/>`,
+  leaf:()=>`<path d="M37 23Q28 8 41 9Q45 17 37 23Z M61 21Q66 6 74 14Q68 21 61 21Z M50 20Q48 8 55 6Q57 14 50 20Z" fill="#5DBB4A" stroke="${I}" stroke-width="1.5"/>`,
+  bark:()=>`<path d="M36 30Q38 36 35 42M64 28Q62 34 65 40M42 62Q45 66 43 69M58 62Q56 66 58 69" stroke="#5E3A17" stroke-width="2" fill="none"/>`,
+  raccoon:()=>`<path d="M29 40Q50 34 71 40L69 51Q50 46 31 51Z" fill="#3A2F28"/><ellipse cx="50" cy="61" rx="10" ry="7" fill="#EDE3D9"/><ellipse cx="50" cy="57" rx="3.5" ry="2.5" fill="${I}"/>`,
+  ears:c=>`<path d="M31 32L27 12L44 23Z M69 32L73 12L56 23Z" fill="${c}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/>`,
+  tattoo:c=>`<path d="M37 28Q42 38 36 52M63 28Q58 38 64 52M50 23V30" stroke="${c}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+  plates:()=>`<path d="M29 36Q40 30 46 33L45 50Q36 52 29 47" fill="none" stroke="#C8CDD3" stroke-width="2"/><circle cx="66" cy="38" r="2" fill="#C8CDD3"/>`,
+  wolvEars:()=>`<path d="M31 34L16 10L40 25Z M69 34L84 10L60 25Z" fill="${I}"/>`,
+  claws:()=>`<path d="${CLAW}" stroke="${I}" stroke-width="5" stroke-linecap="round"/><path d="${CLAW}" stroke="#E4E8EC" stroke-width="2.5" stroke-linecap="round"/>`,
+  visor:()=>`<rect x="27" y="39" width="46" height="11" rx="5.5" fill="#E8292F" stroke="${I}" stroke-width="2.5"/><rect x="31" y="41.5" width="20" height="3" rx="1.5" fill="#fff" opacity=".6"/>`,
+  glow:c=>`<circle cx="50" cy="50" r="44" fill="none" stroke="${c}" stroke-width="6" opacity=".7"/>`,
+  streak:()=>`<path d="M46 19Q40 26 37 37" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  ice:()=>`<path d="M16 18h8M20 14v8M80 26h8M84 22v8M14 70h6M17 67v6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`,
+  shine:()=>`<ellipse cx="41" cy="31" rx="6" ry="3.5" fill="#fff" opacity=".75" transform="rotate(-20 41 31)"/>`,
+  moon:()=>`<path d="M55 79A9 9 0 1 0 55 97A7 7 0 1 1 55 79Z" fill="#9AA3AD" stroke="${I}" stroke-width="1.2"/>`,
+  necklace:c=>`<path d="M35 77Q50 88 65 77" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  devil:c=>`<path d="M35 27L31 14L41 23Z M65 27L69 14L59 23Z" fill="${c}" stroke="${I}" stroke-width="2"/>`,
+  horns:c=>`<path d="M37 26Q31 8 17 3Q27 14 29 32Z M63 26Q69 8 83 3Q73 14 71 32Z" fill="${c}" stroke="${I}" stroke-width="2"/><path d="M30 30Q50 20 70 30L68 36Q50 28 32 36Z" fill="${c}" stroke="${I}" stroke-width="2"/>`,
+  goblinHat:c=>`<path d="M25 40Q36 4 84 3Q66 15 75 40Q50 30 25 40Z" fill="${c}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/>`,
+  tentacles:()=>`<path d="${TENT}" stroke="${I}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="${TENT}" stroke="#8C939D" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  skull:()=>`<ellipse cx="41" cy="44" rx="6.5" ry="5.5" fill="${I}"/><ellipse cx="59" cy="44" rx="6.5" ry="5.5" fill="${I}"/><path d="M50 50L46 56H54Z" fill="${I}"/><path d="M39 62H61M44 59V65M50 59V65M56 59V65" stroke="${I}" stroke-width="1.8"/>`,
+  fangs:()=>`<path d="M32 55Q50 74 68 55Q50 62 32 55Z" fill="#fff" stroke="${I}" stroke-width="2"/><path d="M38 58L40 63M44 60L46 66M50 61V67M56 60L54 66M62 58L60 63" stroke="${I}" stroke-width="1.3"/>`,
+  bowl:()=>`<circle cx="50" cy="42" r="30" fill="#CFF1FF" fill-opacity=".45" stroke="${I}" stroke-width="3"/><path d="M33 26Q40 18 50 17" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  hood:c=>`<path d="M22 52Q20 12 50 12Q80 12 78 52L82 78L18 78Z" fill="${c}" stroke="${I}" stroke-width="3"/>`,
+  antlers:()=>`<path d="M30 32L12 2L33 20L31 3L43 20L50 0L57 20L69 3L67 20L88 2L70 32Q50 22 30 32Z" fill="#1F1F1F" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>`,
+  darkeyes:()=>`<path d="M35 40Q41 36 47 41L45 50Q39 50 35 40Z M65 40Q59 36 53 41L55 50Q61 50 65 40Z" fill="#3A3A3A" opacity=".5"/>`,
+  galHelm:c=>`<path d="M27 42L8 8L17 50L27 56Z M73 42L92 8L83 50L73 56Z" fill="${c}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 22L44 34M60 22L56 34M50 19V33" stroke="${I}" stroke-width="2"/>`,
+  chin:()=>`<path d="M38 60V66M44 63V71M50 64V72M56 63V71M62 60V66" stroke="#5D4580" stroke-width="2.5" stroke-linecap="round"/>`,
+};
+function art(a){
+  const p=[];
+  const ex=list=>(list||[]).forEach(e=>{const [n,c]=e.split(':');p.push(EX[n](c,a));});
+  p.push(`<rect width="100" height="100" fill="${a.bg}"/><circle cx="50" cy="46" r="40" fill="#fff" opacity=".16"/>`);
+  ex(a.b);
+  if(a.hs==='long') p.push(`<path d="M25 46Q22 78 32 84L68 84Q78 78 75 46Q75 17 50 16Q25 17 25 46Z" fill="${a.hair}" stroke="${I}" stroke-width="3"/>`);
+  p.push(`<path d="M12 104Q14 76 50 73Q86 76 88 104Z" fill="${a.suit}" stroke="${I}" stroke-width="3"/>`);
+  const skin=a.skin||a.suit;
+  const headFill=(a.style==='full'||a.style==='cowl')?(a.head||a.suit):skin;
+  p.push(`<ellipse cx="50" cy="45" rx="22" ry="25" fill="${headFill}" stroke="${I}" stroke-width="3"/>`);
+  if(a.style==='cowl') p.push(`<path d="M29.5 47Q31 69 50 70Q69 69 70.5 47Z" fill="${skin}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/>`);
+  if(a.hs==='short'||a.hs==='long') p.push(`<path d="M27 44Q25 18 50 18Q75 18 73 44Q68 30 50 29Q33 30 27 44Z" fill="${a.hair}" stroke="${I}" stroke-width="2.5"/>`);
+  if(a.hs==='spiky') p.push(`<path d="M27 42L23 22L35 28L39 13L50 25L61 13L65 28L77 22L73 42Q62 30 50 31Q38 30 27 42Z" fill="${a.hair}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/>`);
+  ex(a.u);
+  const ec=a.eyeC||'#fff';
+  if(a.eyes==='lens') p.push(`<path d="M31 38Q41 34 46 46Q36 49 31 38Z" fill="${ec}" stroke="${I}" stroke-width="2.5"/><path d="M69 38Q59 34 54 46Q64 49 69 38Z" fill="${ec}" stroke="${I}" stroke-width="2.5"/>`);
+  if(a.eyes==='slit') p.push(`<rect x="33" y="41" width="12" height="4.5" rx="1.5" fill="${a.eyeC||'#E9FBFF'}" stroke="${I}" stroke-width="1.5"/><rect x="55" y="41" width="12" height="4.5" rx="1.5" fill="${a.eyeC||'#E9FBFF'}" stroke="${I}" stroke-width="1.5"/>`);
+  if(a.eyes==='dots') p.push(`<circle cx="42" cy="45" r="2.8" fill="${I}"/><circle cx="58" cy="45" r="2.8" fill="${I}"/>`);
+  if(a.brows) p.push(`<path d="M35 37L46 41M65 37L54 41" stroke="${I}" stroke-width="3" stroke-linecap="round"/>`);
+  if(a.eyes==='dots'||a.smile) p.push(`<path d="M43 58Q50 63 57 58" stroke="${I}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`);
+  ex(a.o);
+  return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">${p.join('')}</svg>`;
+}
+
+/* ---------- heroes & villains ---------- */
+const H=(name,o)=>Object.assign({name},o);
+const LEVEL_HEROES=[
+  H('Spider-Man',{bg:'#FFC93C',suit:'#E8292F',style:'full',eyes:'lens',u:['web'],o:['spider']}),
+  H('Iron Man',{bg:'#5BC0EB',suit:'#C8102E',style:'full',eyes:'slit',u:['faceplate:#F4B400'],o:['arc']}),
+  H('Captain America',{bg:'#E8292F',suit:'#1E4BA8',skin:SK[0],style:'cowl',eyes:'dots',o:['A','wings','star:#FFFFFF']}),
+  H('Hulk',{bg:'#9B5DE5',suit:'#5DBB4A',skin:'#5DBB4A',hair:'#1D1D1D',hs:'spiky',eyes:'dots',brows:1}),
+  H('Thor',{bg:'#2B6CF0',suit:'#5A6270',skin:SK[0],hair:'#F2C14E',hs:'long',eyes:'dots',b:['cape:#C8102E'],o:['hammer']}),
+  H('Black Widow',{bg:'#FFC93C',suit:'#1F1F1F',skin:SK[0],hair:'#C1440E',hs:'long',eyes:'dots',o:['hourglass']}),
+  H('Hawkeye',{bg:'#FFC93C',suit:'#6A2C91',skin:SK[0],hair:'#E1B04B',hs:'short',eyes:'dots',o:['arrow']}),
+  H('Black Panther',{bg:'#6A2C91',suit:'#1A1A1A',style:'full',eyes:'lens',b:['ears:#1A1A1A'],o:['necklace:#C8CDD3']}),
+  H('Captain Marvel',{bg:'#1E4BA8',suit:'#C8102E',skin:SK[0],hair:'#E9C46A',hs:'long',eyes:'dots',o:['star:#F4B400']}),
+  H('Doctor Strange',{bg:'#2BB673',suit:'#1E3A8A',skin:SK[0],hair:'#2B2B2B',hs:'short',eyes:'dots',b:['cape:#C8102E'],o:['goatee:#2B2B2B','amulet']}),
+  H('Scarlet Witch',{bg:'#F28C28',suit:'#C8102E',skin:SK[0],hair:'#8B2E1B',hs:'long',eyes:'dots',o:['tiara:#C8102E']}),
+  H('Vision',{bg:'#FFC93C',suit:'#2BB673',skin:'#D7263D',eyes:'dots',b:['cape:#F4B400'],o:['gem']}),
+  H('Ant-Man',{bg:'#5BC0EB',suit:'#C8102E',head:'#9AA3AD',style:'full',eyes:'lens',eyeC:'#E8292F',o:['antenna:#E8292F']}),
+  H('Wasp',{bg:'#FFC93C',suit:'#1F1F1F',skin:SK[0],hair:'#2B2B2B',hs:'short',eyes:'dots',b:['wingsBack:#9BE7FF'],o:['antenna:#F4B400']}),
+  H('Falcon',{bg:'#E8292F',suit:'#8C939D',skin:SK[3],eyes:'dots',b:['wingsBack:#C8CDD3'],o:['goggles:#E8292F']}),
+  H('Winter Soldier',{bg:'#5BC0EB',suit:'#1F1F1F',skin:SK[0],hair:'#3A2A1E',hs:'long',eyes:'dots',o:['star:#E8292F']}),
+  H('Ms. Marvel',{bg:'#E8292F',suit:'#1E4BA8',skin:SK[2],hair:'#1D1D1D',hs:'long',eyes:'dots',u:['domino'],o:['bolt:#F4B400']}),
+  H('Miles Morales',{bg:'#E8292F',suit:'#1F1F1F',style:'full',eyes:'lens',u:['web:#777777'],o:['spider:#E8292F']}),
+  H('Spider-Gwen',{bg:'#9B5DE5',suit:'#F5F5F5',style:'full',eyes:'lens',u:['web:#E05BA8'],o:['spider']}),
+  H('Shuri',{bg:'#2BB673',suit:'#6A2C91',skin:SK[3],hair:'#1D1D1D',hs:'short',eyes:'dots',o:['necklace:#C8CDD3']}),
+  H('Okoye',{bg:'#FFC93C',suit:'#C8102E',skin:SK[3],eyes:'dots',u:['tattoo:#1D1D1D'],o:['necklace:#F4B400']}),
+  H('Groot',{bg:'#5BC0EB',suit:'#8B5A2B',skin:'#9C6B3C',eyes:'dots',u:['bark'],o:['leaf']}),
+  H('Rocket',{bg:'#F28C28',suit:'#E9772E',skin:'#9A7E68',eyes:'dots',b:['ears:#9A7E68'],u:['raccoon']}),
+  H('Star-Lord',{bg:'#5BC0EB',suit:'#8B2E1B',head:'#8C939D',style:'full',eyes:'lens',eyeC:'#E8292F'}),
+  H('Gamora',{bg:'#FFC93C',suit:'#1F1F1F',skin:'#4CAF50',hair:'#1D1D1D',hs:'long',eyes:'dots'}),
+  H('Drax',{bg:'#C8102E',suit:'#7B8A93',skin:'#7B8A93',eyes:'dots',brows:1,u:['tattoo:#C8102E']}),
+  H('Mantis',{bg:'#2BB673',suit:'#2E7D32',skin:SK[0],hair:'#1D1D1D',hs:'long',eyes:'dots',o:['antenna:#F4B400']}),
+  H('Nebula',{bg:'#9B5DE5',suit:'#4A4A4A',skin:'#3A6EA5',eyes:'dots',u:['plates']}),
+  H('War Machine',{bg:'#FFC93C',suit:'#5A6270',style:'full',eyes:'slit',u:['faceplate:#3A3F46'],o:['arc']}),
+  H('Wolverine',{bg:'#2B6CF0',suit:'#F4B400',skin:SK[0],style:'cowl',eyes:'lens',b:['wolvEars'],o:['claws']}),
+  H('Storm',{bg:'#1E4BA8',suit:'#1F1F1F',skin:SK[3],hair:'#F5F5F5',hs:'long',eyes:'dots',o:['tiara:#F4B400','bolt:#FFE66D']}),
+  H('Cyclops',{bg:'#F4B400',suit:'#1E4BA8',skin:SK[0],hair:'#6B4226',hs:'short',smile:1,o:['visor']}),
+  H('Jean Grey',{bg:'#2BB673',suit:'#2E7D32',skin:SK[0],hair:'#C1440E',hs:'long',eyes:'dots',b:['glow:#FFE66D'],o:['star:#F4B400']}),
+  H('Rogue',{bg:'#F4B400',suit:'#2E7D32',skin:SK[0],hair:'#6B4226',hs:'long',eyes:'dots',o:['streak']}),
+  H('Nightcrawler',{bg:'#E8292F',suit:'#1F1F1F',skin:'#2B3A8C',hair:'#141433',hs:'spiky',eyes:'slit',eyeC:'#FFE66D',smile:1}),
+  H('Iceman',{bg:'#1E4BA8',suit:'#AEE6FF',skin:'#AEE6FF',eyes:'dots',o:['ice','shine']}),
+];
+EX.domino=()=>`<path d="M29 37Q50 31 71 37L70 47Q60 44 50 48Q40 44 30 47Z" fill="#E8292F" stroke="${I}" stroke-width="2"/>`;
+const RARE_HEROES=[
+  H('Silver Surfer',{bg:'#6A2C91',suit:'#D9DEE3',skin:'#D9DEE3',eyes:'dots',o:['shine']}),
+  H('She-Hulk',{bg:'#9B5DE5',suit:'#F5F5F5',skin:'#5DBB4A',hair:'#1D1D1D',hs:'long',eyes:'dots'}),
+  H('Daredevil',{bg:'#FFC93C',suit:'#B5121B',skin:SK[0],style:'cowl',eyes:'lens',eyeC:'#5A0C10',o:['devil:#B5121B']}),
+  H('Moon Knight',{bg:'#2B3A8C',suit:'#F5F5F5',style:'full',eyes:'lens',o:['moon']}),
+  H('Shang-Chi',{bg:'#F4B400',suit:'#C8102E',skin:SK[1],hair:'#1D1D1D',hs:'short',eyes:'dots'}),
+  H('Ironheart',{bg:'#2BB673',suit:'#C8102E',style:'full',eyes:'slit',u:['faceplate:#F4B400'],o:['arc']}),
+  H('Nova',{bg:'#E8292F',suit:'#1F2A44',skin:SK[0],head:'#F4B400',style:'cowl',eyes:'lens',o:['star:#F4B400']}),
+  H('Valkyrie',{bg:'#5BC0EB',suit:'#5A6270',skin:SK[3],hair:'#1D1D1D',hs:'long',eyes:'dots',o:['tiara:#C8CDD3']}),
+  H('Beast',{bg:'#F4B400',suit:'#2B3A8C',skin:'#2B3A8C',hair:'#1D1D6D',hs:'spiky',eyes:'dots'}),
+  H('Kate Bishop',{bg:'#5BC0EB',suit:'#6A2C91',skin:SK[0],hair:'#1D1D1D',hs:'long',eyes:'dots',o:['arrow']}),
+  H('Squirrel Girl',{bg:'#2BB673',suit:'#8B5A2B',skin:SK[0],hair:'#8B5A2B',hs:'short',eyes:'dots',b:['ears:#8B5A2B']}),
+  H('Phoenix',{bg:'#C8102E',suit:'#F4B400',skin:SK[0],hair:'#E8292F',hs:'long',eyes:'dots',b:['glow:#FFC93C']}),
+];
+const VILLAINS=[
+  H('Loki',{hp:10,line:'has used tricks to swap all the numbers in the city!',bg:'#2BB673',suit:'#2E7D32',skin:SK[0],hair:'#1D1D1D',hs:'long',eyes:'dots',brows:1,o:['horns:#F4B400']}),
+  H('Green Goblin',{hp:10,line:'is throwing pumpkin bombs at the school!',bg:'#F28C28',suit:'#2E7D32',skin:'#5DBB4A',eyes:'slit',eyeC:'#FFE66D',brows:1,smile:1,o:['goblinHat:#6A2C91']}),
+  H('Doctor Octopus',{hp:12,line:'has grabbed the bank with his metal arms!',bg:'#F4B400',suit:'#2E7D32',skin:SK[0],hair:'#3A2A1E',hs:'short',eyes:'dots',brows:1,b:['tentacles'],o:['goggles:#2B2B2B']}),
+  H('Mysterio',{hp:12,line:'is hiding the answers behind green smoke!',bg:'#9B5DE5',suit:'#2E7D32',head:'#9BE27A',style:'full',b:['cape:#6A2C91'],o:['bowl']}),
+  H('Venom',{hp:12,line:'is swinging through the city making a mess!',bg:'#5BC0EB',suit:'#141414',style:'full',eyes:'lens',o:['fangs','spider:#F5F5F5']}),
+  H('Red Skull',{hp:12,line:'is trying to steal the glowing cube!',bg:'#3D4A3A',suit:'#1F1F1F',skin:'#C8102E',u:['skull']}),
+  H('Ultron',{hp:12,line:'has sent a robot army to the playground!',bg:'#C8102E',suit:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#FF5A5A',brows:1,u:['faceplate:#7A828C']}),
+  H('Killmonger',{hp:12,line:'wants to take the throne of Wakanda!',bg:'#E8292F',suit:'#C9A227',style:'full',eyes:'lens',b:['ears:#C9A227'],o:['necklace:#141414']}),
+  H('Hela',{hp:10,line:'is marching on Asgard with her army!',bg:'#2BB673',suit:'#1F4D2E',skin:'#E6E6E6',eyes:'dots',brows:1,u:['darkeyes'],o:['antlers']}),
+  H('Doctor Doom',{hp:10,line:'has locked the city behind a magic shield!',bg:'#F28C28',suit:'#2E7D32',head:'#9AA3AD',style:'full',eyes:'slit',eyeC:'#141414',b:['hood:#2E7D32']}),
+  H('Galactus',{hp:10,line:'is hungry and wants to eat the planet!',bg:'#5BC0EB',suit:'#6A2C91',skin:'#E0C3A8',head:'#6A2C91',style:'cowl',eyes:'dots',brows:1,o:['galHelm:#6A2C91']}),
+  H('Thanos',{hp:10,line:'is collecting the Infinity Stones. Stop him!',bg:'#C8102E',suit:'#F4B400',skin:'#8E6BB8',eyes:'dots',brows:1,u:['chin']}),
+];
+const HERO_BY_ID={};
+LEVEL_HEROES.forEach((h,i)=>{h.id='h'+(i+1);h.level=i+1;HERO_BY_ID[h.id]=h;});
+RARE_HEROES.forEach((h,i)=>{h.id='r'+(i+1);h.rare=true;h.battle=i+1;HERO_BY_ID[h.id]=h;});
+VILLAINS.forEach((v,i)=>{v.id='v'+(i+1);v.k=i+1;});
+
+/* ---------- questions ---------- */
+const Q={
+  add:(a,b)=>({a,b,op:'+',ans:a+b}),
+  sub:(a,b)=>({a,b,op:'−',ans:a-b}),
+  mul:(a,b)=>({a,b,op:'×',ans:a*b}),
+  div:(q,b)=>({a:q*b,b,op:'÷',ans:q}),
+};
+const LV=[];
+const lv=(name,gen)=>LV.push({name,gen});
+const mixOf=(...idx)=>()=>LV[pick(idx)].gen();
+const table=ts=>()=>{const t=pick(ts),n=rnd(1,12);return Math.random()<.5?Q.mul(n,t):Q.mul(t,n);};
+// Year 1
+lv('Adding to 5',()=>{const a=rnd(0,4);return Q.add(a,rnd(1,5-a));});
+lv('Adding to 10',()=>{const a=rnd(1,9);return Q.add(a,rnd(1,10-a));});
+lv('Taking away within 10',()=>{const a=rnd(2,10);return Q.sub(a,rnd(1,a));});
+lv('Adding to 20',()=>{const a=rnd(3,17);return Q.add(a,rnd(2,20-a));});
+lv('Taking away within 20',()=>{const a=rnd(11,20);return Q.sub(a,rnd(2,10));});
+lv('Year 1 mix',mixOf(1,2,3,4));
+// Year 2
+lv('Adding tens',()=>{const a=rnd(1,8);return Q.add(a*10,rnd(1,9-a)*10);});
+lv('2-digit add 1-digit',()=>Q.add(rnd(12,89),rnd(3,9)));
+lv('2-digit take away 1-digit',()=>Q.sub(rnd(20,99),rnd(3,9)));
+lv('2, 5 & 10 times tables',table([2,5,10]));
+lv('Sharing by 2, 5 & 10',()=>Q.div(rnd(1,12),pick([2,5,10])));
+lv('Year 2 mix',mixOf(6,7,8,9,10));
+// Year 3
+lv('Adding to 100',()=>{const a=rnd(12,78);return Q.add(a,rnd(11,99-a));});
+lv('Taking away to 100',()=>{const a=rnd(40,99);return Q.sub(a,rnd(11,a-6));});
+lv('3, 4 & 8 times tables',table([3,4,8]));
+lv('Dividing by 3, 4 & 8',()=>Q.div(rnd(1,12),pick([3,4,8])));
+lv('Adding to 1000',()=>{const a=rnd(105,800);const b=Math.random()<.5?rnd(1,9)*10:rnd(1,Math.max(1,Math.floor((999-a)/100)))*100;return Q.add(a,b);});
+lv('Year 3 mix',mixOf(12,13,14,15,16));
+// Year 4
+lv('6, 7 & 9 times tables',table([6,7,9]));
+lv('All times tables to 12',()=>Q.mul(rnd(2,12),rnd(2,12)));
+lv('Division facts to 12',()=>Q.div(rnd(2,12),rnd(2,12)));
+lv('3-digit adding',()=>{const a=rnd(120,650);return Q.add(a,rnd(110,980-a));});
+lv('3-digit taking away',()=>{const a=rnd(300,999);return Q.sub(a,rnd(101,a-60));});
+lv('Missing numbers',()=>{
+  const t=rnd(0,2);
+  if(t===0){const b=rnd(6,40),x=rnd(5,60);return {text:`? + ${b} = ${x+b}`,ans:x,op:'?',say:`What plus ${b} equals ${x+b}?`,hint:`Use the opposite: ${x+b} − ${b} = ${x}.`,cands:[x+2*b,x+1,x-1,x+10]};}
+  if(t===1){const b=rnd(3,12),x=rnd(2,12);return {text:`? × ${b} = ${x*b}`,ans:x,op:'?',say:`What times ${b} equals ${x*b}?`,hint:`Use the opposite: ${x*b} ÷ ${b} = ${x}.`,cands:[x*b-b,x+1,x-1,x+2]};}
+  const a=rnd(30,99),x=rnd(5,a-5);return {text:`${a} − ? = ${a-x}`,ans:x,op:'?',say:`${a} take away what equals ${a-x}?`,hint:`Count up from ${a-x} to ${a}: ${a} − ${a-x} = ${x}.`,cands:[a+(a-x),x+1,x-1,x+10]};
+});
+// Year 5
+lv('× and ÷ by 10, 100, 1000',()=>{
+  const m=pick([10,100,1000]),z=String(m).length-1,pl=z===1?'place':'places',a=rnd(2,99);
+  if(Math.random()<.65){const q=Q.mul(a,m);q.hint=`× ${fmt(m)} moves every digit ${z} ${pl} to the left: ${a} becomes ${fmt(a*m)}.`;q.cands=[a*m*10,a*m/10,a*m*100];return q;}
+  const q=Q.div(a,m);q.hint=`÷ ${fmt(m)} moves every digit ${z} ${pl} to the right: ${fmt(a*m)} becomes ${a}.`;q.cands=[a*10,a*100,a+m];return q;
+});
+lv('2-digit × 1-digit',()=>Q.mul(rnd(12,99),rnd(3,9)));
+lv('Dividing bigger numbers',()=>Q.div(rnd(14,99),rnd(3,9)));
+lv('4-digit add & take away',()=>{
+  if(Math.random()<.5){const a=rnd(1200,6000);return Q.add(a,rnd(1100,9800-a));}
+  const a=rnd(3000,9999);return Q.sub(a,rnd(1001,a-500));
+});
+lv('Multiplying teen numbers',()=>Q.mul(rnd(11,19),rnd(11,19)));
+lv('Year 5 mix',mixOf(24,25,26,27,28));
+// Year 6
+lv('2-digit × 2-digit',()=>Q.mul(rnd(21,99),rnd(12,39)));
+lv('3-digit × 1-digit',()=>Q.mul(rnd(105,999),rnd(3,9)));
+lv('Dividing by 2-digit numbers',()=>Q.div(rnd(3,25),rnd(11,25)));
+lv('Order of operations',()=>{
+  const t=rnd(0,3),b=rnd(2,9),c=rnd(2,9);
+  if(t===0){const a=rnd(2,20);return {text:`${a} + ${b} × ${c} = ?`,ans:a+b*c,op:'o',hint:`Do × before +: ${b} × ${c} = ${b*c}, then ${a} + ${b*c} = ${a+b*c}.`,cands:[(a+b)*c,a+b+c]};}
+  if(t===1){const a=rnd(2,12);return {text:`(${a} + ${b}) × ${c} = ?`,ans:(a+b)*c,op:'o',say:`${a} plus ${b} in brackets, times ${c}`,hint:`Brackets first: ${a} + ${b} = ${a+b}, then ${a+b} × ${c} = ${(a+b)*c}.`,cands:[a+b*c,a*b+c]};}
+  if(t===2){const a=rnd(2,9),d=rnd(1,a*b-1);return {text:`${a} × ${b} − ${d} = ?`,ans:a*b-d,op:'o',hint:`Do × first: ${a} × ${b} = ${a*b}, then ${a*b} − ${d} = ${a*b-d}.`,cands:[a*b+d,b>d?a*(b-d):a+b-d]};}
+  const a=rnd(b*c+1,b*c+40);return {text:`${a} − ${b} × ${c} = ?`,ans:a-b*c,op:'o',hint:`Do × before −: ${b} × ${c} = ${b*c}, then ${a} − ${b*c} = ${a-b*c}.`,cands:[(a-b)*c,a-b-c]};
+});
+lv('Big numbers',()=>{
+  if(Math.random()<.5){const a=rnd(10000,60000);return Q.add(a,rnd(1000,39000));}
+  const a=rnd(30000,99999);return Q.sub(a,rnd(1000,a-1000));
+});
+lv('Year 6 mix',mixOf(30,31,32,33,34));
+
+function partsHint(a,b,op){
+  const s=op==='+'?1:-1, res=a+s*b;
+  if(b<10){
+    const toTen=op==='+'?(10-a%10)%10:a%10;
+    if(toTen>0&&toTen<b){const mid=a+s*toTen;return `Go to a ten first: ${fmt(a)} ${op} ${toTen} = ${fmt(mid)}, then ${fmt(mid)} ${op} ${b-toTen} = ${fmt(res)}.`;}
+    return `Count ${op==='+'?'on':'back'} ${b} from ${fmt(a)}. You get ${fmt(res)}.`;
+  }
+  const p=b>=100?b-b%100:b-b%10, r=b-p, mid=a+s*p;
+  if(r===0) return `Only the ${b>=100?'hundreds':'tens'} change: ${fmt(a)} ${op} ${fmt(b)} = ${fmt(res)}.`;
+  return `Do it in parts: ${fmt(a)} ${op} ${fmt(p)} = ${fmt(mid)}, then ${fmt(mid)} ${op} ${fmt(r)} = ${fmt(res)}.`;
+}
+function hintFor(q){
+  const {a,b,ans:A}=q;
+  if(q.op==='+'){
+    if(A<=20){const big=Math.max(a,b),sm=Math.min(a,b);if(sm===0)return `Adding 0 keeps the number the same: ${big}.`;
+      const seq=[];for(let i=1;i<=sm;i++)seq.push(big+i);return `Start at ${big} and count on ${sm}: ${seq.join(', ')}.`;}
+    return partsHint(a,b,'+');
+  }
+  if(q.op==='−'){
+    if(a<=20&&b<=10){const seq=[];for(let i=1;i<=b;i++)seq.push(a-i);return `Start at ${a} and count back ${b}: ${seq.join(', ')}.`;}
+    return partsHint(a,b,'−');
+  }
+  if(q.op==='×'){
+    if(a<=12&&b<=12){const big=Math.max(a,b),n=Math.min(a,b),seq=[];for(let i=1;i<=n;i++)seq.push(big*i);
+      return `${a} × ${b} means ${n} group${n>1?'s':''} of ${big}. Count in ${big}s: ${seq.join(', ')}.`;}
+    const x=Math.max(a,b),y=Math.min(a,b),hi=x-x%10,lo=x%10;
+    if(lo===0) return `Work out ${x/10} × ${y} = ${x/10*y}, then make it 10 times bigger: ${fmt(A)}.`;
+    return `Split ${fmt(x)} into ${fmt(hi)} + ${lo}. ${fmt(hi)} × ${y} = ${fmt(hi*y)} and ${lo} × ${y} = ${fmt(lo*y)}. Add them: ${fmt(A)}.`;
+  }
+  if(q.op==='÷') return `Think: ${b} × what makes ${fmt(a)}? ${b} × ${fmt(A)} = ${fmt(a)}, so the answer is ${fmt(A)}.`;
+  return '';
+}
+const speechOf=t=>t.replace(/[(),]/g,'').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' take away ').replace(/\+/g,' plus ').replace(/=/g,' equals ').replace(/\?/g,' what ');
+function makeQuestion(gen,lastText){
+  let q;
+  for(let tries=0;tries<8;tries++){q=gen();if(!q.text)q.text=`${fmt(q.a)} ${q.op} ${fmt(q.b)} = ?`;if(q.text!==lastText)break;}
+  if(!q.hint)q.hint=hintFor(q);
+  if(!q.say)q.say=speechOf(q.text);
+  q.opts=makeOptions(q);
+  return q;
+}
+function makeOptions(q){
+  const A=q.ans, mag=A>=10000?1000:A>=1000?100:A>=100?10:1;
+  const sp=[...(q.cands||[])];
+  if(q.op==='×')sp.push(A+q.b,A-q.b,A+q.a,A-q.a);
+  if(q.op==='÷')sp.push(A+1,A-1,A+2);
+  if(q.op==='+')sp.push(A+10,A-10,Math.abs(q.a-q.b));
+  if(q.op==='−')sp.push(A+10,A-10,q.a+q.b);
+  const gen=[A+1,A-1,A+2,A-2,A+mag,A-mag,A+2*mag,A+10*mag];
+  const out=new Set(), ok=v=>Number.isInteger(v)&&v>=0&&v!==A;
+  for(const v of shuffle(sp)){if(out.size>=2)break;if(ok(v))out.add(v);}
+  for(const v of shuffle(gen)){if(out.size>=3)break;if(ok(v))out.add(v);}
+  let k=3;while(out.size<3)out.add(A+k++);
+  return shuffle([A,...out]);
+}
+function dotGroup(n,cls,cross=0){
+  let h='<span class="dots">';
+  for(let i=0;i<n;i+=5){h+='<span class="five">';for(let j=i;j<Math.min(n,i+5);j++)h+=`<span class="dot ${cls}${j>=n-cross?' x':''}"></span>`;h+='</span>';}
+  return h+'</span>';
+}
+function picsFor(q){
+  if(q.op==='+'&&q.a<=20&&q.b<=20&&q.a+q.b>0) return dotGroup(q.a,'')+'<span class="op">+</span>'+dotGroup(q.b,'b')+`<span class="pcap">Count all the dots.</span>`;
+  if(q.op==='−'&&q.a<=20) return dotGroup(q.a,'',q.b)+`<span class="pcap">${q.b} dot${q.b===1?' is':'s are'} crossed out. Count the dots that are left.</span>`;
+  if(q.op==='×'&&Math.min(q.a,q.b)<=6&&Math.max(q.a,q.b)<=10){const r=Math.min(q.a,q.b),c=Math.max(q.a,q.b);let h='<span class="rows">';for(let i=0;i<r;i++)h+=dotGroup(c,i%2?'b':'');return h+`</span><span class="pcap">${r} rows of ${c}. Count them all.</span>`;}
+  if(q.op==='÷'&&q.a<=40){let h='<span class="rows">';for(let i=0;i<q.ans;i++)h+=dotGroup(q.b,i%2?'b':'');return h+`</span><span class="pcap">${q.a} dots in groups of ${q.b}. How many groups?</span>`;}
+  return '';
+}
+
+/* ---------- storage ---------- */
+const KEY='heroMathAcademy.v1';
+let DB=(()=>{try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d&&Array.isArray(d.profiles))return d;}}catch(e){}return {profiles:[],muted:false};})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+let P=null; // current profile
+const profileById=id=>DB.profiles.find(p=>p.id===id);
+function nextAction(p){
+  const L=p.unlocked;
+  if(!p.passed[L]) return {type:'level',L};
+  if(L%3===0&&!p.beaten[L/3]) return {type:'battle',k:L/3};
+  return {type:'done'};
+}
+const battleOpen=(p,k)=>!!p.passed[3*k]||p.unlocked>3*k;
+const heroCount=p=>p.heroes.length;
+const TOTAL_HEROES=LEVEL_HEROES.length+RARE_HEROES.length;
+
+/* ---------- sound & speech ---------- */
+let AC=null;
+function tone(f,d,type='triangle',t0=0,vol=.14){
+  if(DB.muted)return;
+  try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.03);}catch(e){}
+}
+const SFX={
+  right(){tone(660,.12);tone(990,.2,'triangle',.1);},
+  wrong(){tone(220,.28,'sawtooth',0,.06);},
+  level(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',i*.12));},
+  hit(){tone(200,.12,'square',0,.1);tone(100,.2,'square',.06,.09);},
+  ouch(){tone(320,.18,'sawtooth',0,.06);tone(210,.25,'sawtooth',.1,.06);},
+  win(){[523,659,784,659,784,1047].forEach((f,i)=>tone(f,.24,'triangle',i*.13));},
+  lose(){[392,330,262].forEach((f,i)=>tone(f,.32,'triangle',i*.22));},
+};
+function speak(text){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.85;u.lang='en-GB';s.speak(u);}catch(e){}}
+function stopSpeech(){try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}}
+const ICON_SPEAKER='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const ICON_MUTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const muteBtn=()=>`<button class="btn white small" data-act="mute" aria-pressed="${DB.muted}">${DB.muted?ICON_MUTE+'Sound off':ICON_SPEAKER+'Sound on'}</button>`;
+
+/* ---------- screens ---------- */
+const SCREENS=['profiles','new','map','level','battle','collection','teacher'];
+function show(name){
+  SCREENS.forEach(s=>{$('#s-'+s).hidden=s!==name;});
+  window.scrollTo(0,0);
+}
+const avatar=p=>`<span class="avatar" style="background:${p.color}">${esc((p.name.trim()[0]||'?').toUpperCase())}</span>`;
+function card(h,{locked=false,sub='',kind=''}={}){
+  const cls=['card',h.rare?'rare':'',kind,locked?'locked':''].join(' ');
+  return `<div class="${cls}">${h.rare&&!locked?'<span class="tagrare">RARE</span>':''}<div class="art">${art(locked?{...h,bg:'transparent'}:h)}</div><div class="cname">${locked?'???':esc(h.name)}</div>${sub?`<div class="csub">${sub}</div>`:''}</div>`;
+}
+function whereText(p){
+  const n=nextAction(p);
+  if(n.type==='level')return `Year ${yearOf(n.L)} · Level ${n.L}`;
+  if(n.type==='battle')return `Ready to fight ${VILLAINS[n.k-1].name}`;
+  return 'All levels finished!';
+}
+
+function renderProfiles(){
+  const list=DB.profiles.map(p=>`<button class="pcard" data-act="pickProfile" data-id="${p.id}">${avatar(p)}<span class="pinfo"><span class="pname">${esc(p.name)}</span><br><span class="pmeta">${whereText(p)}<br>${heroCount(p)} of ${TOTAL_HEROES} heroes</span></span></button>`).join('');
+  $('#s-profiles').innerHTML=`
+    <header class="masthead"><div class="logo">Hero Math<br>Academy</div>
+    <p class="tagline">Get 3 answers right to pass a level. Collect ${TOTAL_HEROES} heroes. Stop ${VILLAINS.length} villains.</p></header>
+    <div class="panel"><h2 class="sect-title">Who's playing?</h2>
+      ${DB.profiles.length?'':'<p class="empty">No players yet. Tap New player to make one.</p>'}
+      <div class="plist">${list}<button class="pcard pnew" data-act="newPlayer">+ New player</button></div>
+    </div>
+    <p class="note"><button class="linkbtn" data-act="toTeacher">Teacher and parent progress page</button></p>`;
+  show('profiles');
+}
+
+const AV_COLORS=['#E8292F','#1E4BA8','#1F9D5C','#F28C28','#6A2C91','#FFC93C','#1A1A1A','#E05BA8'];
+let NP={year:1,color:AV_COLORS[0],err:''};
+function renderNew(){
+  $('#s-new').innerHTML=`
+    <div class="topbar"><button class="btn white small" data-act="toProfiles">← Back</button><div class="titles"><h2>New player</h2></div></div>
+    <form class="panel stack" id="npform" autocomplete="off">
+      <div class="field"><label for="np-name">What's your name?</label><input class="input" id="np-name" maxlength="20" placeholder="Your first name"></div>
+      <div class="field"><span class="flabel">Which year are you in?</span>
+        <div class="choice">${[1,2,3,4,5,6].map(y=>`<button type="button" class="chip" data-act="npYear" data-y="${y}" aria-pressed="${NP.year===y}">Year ${y}</button>`).join('')}</div>
+        <span class="muted">You start at the first Year ${NP.year} level. Easier levels stay open to practise.</span></div>
+      <div class="field"><span class="flabel">Pick your colour</span>
+        <div class="choice">${AV_COLORS.map(c=>`<button type="button" class="swatch" data-act="npColor" data-c="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="${NP.color===c}"></button>`).join('')}</div></div>
+      ${NP.err?`<p class="err">${NP.err}</p>`:''}
+      <div><button class="btn red big" type="submit">Let's go!</button></div>
+    </form>`;
+  show('new');
+}
+function createPlayer(){
+  const nameEl=$('#np-name');const name=(nameEl?nameEl.value:'').trim();
+  if(!name){NP.err='Type a name first so we know whose heroes these are.';const keep=nameEl.value;renderNew();$('#np-name').value=keep;$('#np-name').focus();return;}
+  const start=yearStart(NP.year);
+  const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,color:NP.color,year:NP.year,unlocked:start,
+    passed:{},beaten:{},heroes:[],right:0,wrong:0,won:0,lost:0,created:Date.now(),last:Date.now()};
+  DB.profiles.push(p);save();P=p;NP={year:1,color:AV_COLORS[0],err:''};
+  renderMap();
+}
+
+function renderMap(){
+  const p=P,n=nextAction(p);
+  let cta='';
+  if(n.type==='level')cta=`<button class="btn red big" data-act="play" data-l="${n.L}">Play Level ${n.L}</button>`;
+  else if(n.type==='battle')cta=`<button class="btn red big" data-act="battle" data-k="${n.k}">Fight ${esc(VILLAINS[n.k-1].name)}!</button>`;
+  else cta=`<button class="btn green big" data-act="toCollection">See all your heroes</button>`;
+  let years='';
+  for(let Y=1;Y<=6;Y++){
+    const nodes=[];
+    for(let j=0;j<6;j++){
+      const L=yearStart(Y)+j;
+      nodes.push(levelNode(p,L,n));
+      if(L%3===0)nodes.push(villainNode(p,L/3,n));
+    }
+    years+=`<div class="year" id="year-${Y}"><div class="yhead"><h2>Year ${Y}</h2><p>${YEAR_TOPICS[Y-1]}</p></div><div class="path">${nodes.join('')}</div></div>`;
+  }
+  $('#s-map').innerHTML=`
+    <div class="panel mhead">
+      <div class="mwho">${avatar(p)}<div><h2>${esc(p.name)}</h2><div class="pmeta">${whereText(p)} · ${heroCount(p)} of ${TOTAL_HEROES} heroes</div></div></div>
+      <div class="row">${cta}</div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn small" data-act="toCollection">My heroes</button>
+      <button class="btn white small" data-act="toProfiles">Switch player</button>
+      ${muteBtn()}
+    </div>
+    ${years}`;
+  show('map');
+  const cy=n.type==='level'?yearOf(n.L):n.type==='battle'?yearOf(n.k*3):6;
+  if(cy>1){const el=$('#year-'+cy);if(el)el.scrollIntoView({block:'start'});}
+}
+const YEAR_TOPICS=['Adding and taking away to 20','Tens, 2-digit numbers, the 2, 5 and 10 times tables','Numbers to 1000, the 3, 4 and 8 times tables','All times tables, 3-digit numbers, missing numbers','Bigger multiplying and dividing, 4-digit numbers','Long multiplying, dividing by 2-digit numbers, order of operations'];
+function levelNode(p,L,n){
+  const done=!!p.passed[L],open=L<=p.unlocked,cur=n.type==='level'&&n.L===L;
+  const cls=['node',done?'done':'',open?'':'locked',cur?'current':''].join(' ');
+  const inner=done?`${art(LEVEL_HEROES[L-1])}<span class="tick">✓</span>`:(open?L:'<svg viewBox="0 0 24 24" width="40%" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>');
+  return `<button class="${cls}" data-act="play" data-l="${L}" ${open?'':'disabled'} aria-label="Level ${L}${done?', passed':open?'':', locked'}"><span class="disc">${inner}</span><span class="lab"><b>Level ${L}</b>${esc(LV[L-1].name)}</span></button>`;
+}
+function villainNode(p,k,n){
+  const V=VILLAINS[k-1],beat=!!p.beaten[k],open=battleOpen(p,k),cur=n.type==='battle'&&n.k===k;
+  const cls=['node villain',beat?'done':'',open?'':'locked',cur?'current':''].join(' ');
+  return `<button class="${cls}" data-act="battle" data-k="${k}" ${open?'':'disabled'} aria-label="Villain battle: ${esc(V.name)}${beat?', defeated':open?'':', locked'}"><span class="disc">${art(open||beat?V:{...V,bg:'transparent'})}${beat?'<span class="ko">KO!</span>':''}</span><span class="lab"><b>Battle</b>${open||beat?esc(V.name):'Villain ???'}</span></button>`;
+}
+
+/* ---------- level play ---------- */
+let S=null;
+function startLevel(L){
+  stopBattle();
+  S={L,count:0,q:null,lock:false,picsOn:L<=12};
+  const Y=yearOf(L);
+  $('#s-level').innerHTML=`
+    <div class="topbar"><button class="btn white small" data-act="toMap">← Map</button>
+      <div class="titles"><h2>Level ${L}</h2><div class="sub">Year ${Y} · ${esc(LV[L-1].name)}</div></div>
+      <div class="stars" id="stars" aria-label="Correct answers"></div>${muteBtn()}</div>
+    <div class="panel">
+      <div class="bubble" id="qtext" aria-live="polite"></div>
+      <div class="qtools"><button class="btn white small" data-act="pics" id="picsBtn" hidden></button><button class="btn white small" data-act="speak">${ICON_SPEAKER}Read it to me</button></div>
+      <div class="pics" id="pics"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="fb" hidden></div>
+    </div>
+    <p class="note">Get 3 right to pass the level. A wrong answer never takes your stars away.</p>`;
+  show('level');
+  renderStars();nextQ();
+}
+const STAR=(on)=>`<svg viewBox="0 0 40 40"><path d="${starPath(20,21,18)}" fill="${on?'#FFC93C':'#FFFFFF'}" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>`;
+function renderStars(){$('#stars').innerHTML=[0,1,2].map(i=>STAR(i<S.count)).join('');$('#stars').setAttribute('aria-label',`${S.count} of 3 correct`);}
+function nextQ(){
+  S.q=makeQuestion(LV[S.L-1].gen,S.q&&S.q.text);S.lock=false;
+  $('#qtext').textContent=S.q.text;
+  $('#answers').innerHTML=answerButtons(S.q.opts,'ans');
+  $('#fb').hidden=true;
+  renderPics();
+}
+function renderPics(){
+  const html=picsFor(S.q),btn=$('#picsBtn');
+  btn.hidden=!html;btn.textContent=S.picsOn?'Hide dots':'Show dots';
+  $('#pics').innerHTML=html&&S.picsOn?html:'';
+}
+const answerButtons=(opts,act)=>opts.map((v,i)=>`<button class="ans" data-act="${act}" data-i="${i}"><span class="k">${i+1}</span>${fmt(v)}</button>`).join('');
+function answer(i){
+  if(!S||S.lock)return;
+  S.lock=true;
+  const q=S.q,v=q.opts[i],btns=[...document.querySelectorAll('#answers .ans')];
+  P.last=Date.now();
+  if(v===q.ans){
+    P.right++;S.count++;save();SFX.right();
+    btns.forEach((b,j)=>b.classList.add(j===i?'right':'dim'));renderStars();
+    if(S.count>=3){setTimeout(()=>completeLevel(S.L),650);}
+    else{setTimeout(nextQ,650);}
+  }else{
+    P.wrong++;save();SFX.wrong();
+    const ci=q.opts.indexOf(q.ans);
+    btns.forEach((b,j)=>b.classList.add(j===i?'wrong':j===ci?'right':'dim'));
+    const fb=$('#fb');fb.className='feedback';
+    fb.innerHTML=`<h3>Nice try! The answer is ${fmt(q.ans)}.</h3><p>${esc(q.hint)}</p><div><button class="btn" data-act="next" id="nextBtn">Next question →</button></div>`;
+    fb.hidden=false;$('#nextBtn').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+}
+function award(id){if(!P.heroes.includes(id)){P.heroes.push(id);return true;}return false;}
+function completeLevel(L){
+  P.passed[L]=true;
+  if(L%3!==0)P.unlocked=Math.max(P.unlocked,Math.min(36,L+1));
+  const h=LEVEL_HEROES[L-1],isNew=award(h.id);save();SFX.level();
+  let buttons='';
+  if(L%3===0&&!P.beaten[L/3])buttons=`<button class="btn red" data-act="battle" data-k="${L/3}">Fight ${esc(VILLAINS[L/3-1].name)}!</button>`;
+  else if(L<36)buttons=`<button class="btn red" data-act="play" data-l="${L+1}">Next level →</button>`;
+  buttons+=`<button class="btn white" data-act="toMap">Back to map</button>`;
+  showModal(`<div class="boom">Level ${L} complete!</div>
+    <div class="reveal">${card(h)}</div>
+    <p>${isNew?`You unlocked <b>${esc(h.name)}</b>! That's ${heroCount(P)} of ${TOTAL_HEROES} heroes.`:`You already have ${esc(h.name)}. Great practice!`}</p>
+    ${L%3===0&&!P.beaten[L/3]?`<p><b>Villain alert!</b> ${esc(VILLAINS[L/3-1].name)} ${esc(VILLAINS[L/3-1].line)}</p>`:''}
+    <div class="row">${buttons}</div>`);
+}
+
+/* ---------- modal ---------- */
+function showModal(html){$('#modal').innerHTML=html;$('#overlay').hidden=false;const b=$('#modal .btn');if(b)b.focus({preventScroll:true});}
+function closeModal(){$('#overlay').hidden=true;$('#modal').innerHTML='';}
+
+/* ---------- villain battle ---------- */
+const BATTLE_MS=180000;
+let B=null;
+function ownedHeroes(){return P.heroes.map(id=>HERO_BY_ID[id]).filter(Boolean);}
+function battleIntro(k){
+  stopBattle();
+  const V=VILLAINS[k-1],own=ownedHeroes();
+  const sel=B&&B.k===k&&B.heroId&&P.heroes.includes(B.heroId)?B.heroId:(own.length?own[own.length-1].id:'h1');
+  B={k,heroId:sel,running:false};
+  $('#s-battle').innerHTML=`
+    <div class="topbar"><button class="btn white small" data-act="toMap">← Map</button>
+      <div class="titles"><h2>Villain battle ${k}</h2><div class="sub">Questions from Levels ${3*k-2} to ${3*k}</div></div>${muteBtn()}</div>
+    <div class="panel stack">
+      <div class="intro">${card(V,{kind:'villain'})}
+        <div><h3 class="alert">Villain alert!</h3><p><b>${esc(V.name)}</b> ${esc(V.line)}</p>
+        <p>Get <b>${V.hp} answers right</b> in <b>3 minutes</b> to win. A wrong answer only costs time.</p></div></div>
+      <div><h3 class="sect-title">Choose your hero</h3>
+        ${own.length?`<div class="picker" id="picker">${own.map(h=>`<button class="pick" data-act="pickHero" data-id="${h.id}" aria-pressed="${h.id===sel}">${card(h)}</button>`).join('')}</div>`:`<p class="muted">Spider-Man will help you this time.</p>`}</div>
+      <div><button class="btn red big" data-act="startBattle">Start the battle!</button></div>
+    </div>`;
+  show('battle');
+}
+function startBattle(){
+  const k=B.k,V=VILLAINS[k-1],hero=HERO_BY_ID[B.heroId]||LEVEL_HEROES[0];
+  B={k,heroId:hero.id,hp:V.hp,max:V.hp,end:Date.now()+BATTLE_MS,lock:false,q:null,running:true,iv:null};
+  $('#s-battle').innerHTML=`
+    <div class="topbar"><button class="btn white small" data-act="quitBattle">← Leave</button>
+      <div class="titles"><h2>${esc(hero.name)} vs ${esc(V.name)}</h2></div>${muteBtn()}</div>
+    <div class="timer" id="timer"><span class="clock" id="clock">3:00</span><div class="bar"><i id="tfill" style="width:100%"></i></div></div>
+    <div class="panel arena">
+      <div class="fighter"><div class="art" id="fHero">${art(hero)}</div><div class="fname">${esc(hero.name)}</div></div>
+      <div class="vs">VS</div>
+      <div class="fighter"><div class="art" id="fVil">${art(V)}<span class="pow" id="pow"></span></div><div class="fname">${esc(V.name)}</div>
+        <div class="bar hp"><i id="hpfill" style="width:100%"></i></div><div class="hpnum" id="hpnum"></div></div>
+    </div>
+    <div class="panel">
+      <div class="bubble" id="bq" aria-live="polite"></div>
+      <div class="qtools"><button class="btn white small" data-act="speak">${ICON_SPEAKER}Read it to me</button></div>
+      <div class="bmsg" id="bmsg"></div>
+      <div class="answers" id="banswers"></div>
+    </div>`;
+  updateHp();battleQ();
+  B.iv=setInterval(tickBattle,200);
+}
+function updateHp(){$('#hpfill').style.width=(100*B.hp/B.max)+'%';$('#hpnum').textContent=`${B.hp} hit${B.hp===1?'':'s'} left`;}
+function battleQ(){
+  const k=B.k;
+  B.q=makeQuestion(()=>LV[pick([3*k-3,3*k-2,3*k-1])].gen(),B.q&&B.q.text);B.lock=false;
+  $('#bq').textContent=B.q.text;$('#banswers').innerHTML=answerButtons(B.q.opts,'bans');
+}
+function tickBattle(){
+  if(!B||!B.running)return;
+  const rem=Math.max(0,B.end-Date.now()),s=Math.ceil(rem/1000);
+  $('#clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  $('#tfill').style.width=(100*rem/BATTLE_MS)+'%';
+  $('#timer').classList.toggle('low',rem<30000);
+  if(rem<=0)endBattle(false);
+}
+function restartAnim(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function battleAnswer(i){
+  if(!B||!B.running||B.lock)return;
+  B.lock=true;
+  const q=B.q,v=q.opts[i],btns=[...document.querySelectorAll('#banswers .ans')],msg=$('#bmsg');
+  P.last=Date.now();
+  if(v===q.ans){
+    P.right++;B.hp--;SFX.hit();
+    btns[i].classList.add('right');
+    const pow=$('#pow');pow.textContent=pick(['POW!','ZAP!','BAM!','WHAM!','KABOOM!','THWIP!']);restartAnim(pow,'go');restartAnim($('#fVil'),'shake');
+    msg.className='bmsg good';msg.textContent='Direct hit!';updateHp();save();
+    if(B.hp<=0){setTimeout(()=>endBattle(true),500);}else setTimeout(battleQ,450);
+  }else{
+    P.wrong++;SFX.ouch();save();
+    const ci=q.opts.indexOf(q.ans);btns.forEach((b,j)=>b.classList.add(j===i?'wrong':j===ci?'right':'dim'));
+    restartAnim($('#fHero'),'shake');
+    msg.className='bmsg bad';msg.textContent=`Blocked! It was ${fmt(q.ans)}.`;
+    setTimeout(()=>{if(B&&B.running){msg.textContent='';battleQ();}},1500);
+  }
+}
+function stopBattle(){if(B&&B.iv){clearInterval(B.iv);B.iv=null;}if(B)B.running=false;}
+function endBattle(won){
+  if(!B||!B.running)return;
+  stopBattle();stopSpeech();
+  const k=B.k,V=VILLAINS[k-1];
+  if(won){
+    P.won++;P.beaten[k]=true;P.unlocked=Math.max(P.unlocked,Math.min(36,3*k+1));
+    const r=RARE_HEROES[k-1],isNew=award(r.id);save();SFX.win();
+    const next=3*k+1<=36?`<button class="btn red" data-act="play" data-l="${3*k+1}">Next level →</button>`:`<button class="btn red" data-act="toCollection">See all your heroes</button>`;
+    showModal(`<div class="boom">${k===12?'You saved the universe!':'Victory!'}</div>
+      <p>You defeated <b>${esc(V.name)}</b> with ${Math.ceil((B.end-Date.now())/1000)} seconds to spare.</p>
+      <div class="reveal">${card(r)}</div>
+      <p>${isNew?`Rare hero unlocked: <b>${esc(r.name)}</b>!`:`${esc(r.name)} is already in your collection.`}</p>
+      <div class="row">${next}<button class="btn white" data-act="toMap">Back to map</button></div>`);
+  }else{
+    P.lost++;save();SFX.lose();
+    const hits=B.max-B.hp;
+    showModal(`<div class="boom red">Time's up!</div>
+      <p>${esc(V.name)} got away this time. You landed <b>${hits} of ${B.max}</b> hits${B.max-hits<=3?'. So close!':'.'}</p>
+      <p>Heroes train and try again. You can fight again now, or practise Levels ${3*k-2} to ${3*k} first.</p>
+      <div class="row"><button class="btn red" data-act="battle" data-k="${k}">Try again</button><button class="btn white" data-act="toMap">Practise first</button></div>`);
+  }
+}
+
+/* ---------- collection ---------- */
+function renderCollection(){
+  const p=P,has=id=>p.heroes.includes(id);
+  const lvl=LEVEL_HEROES.map(h=>has(h.id)?card(h,{sub:`Level ${h.level}`}):card(h,{locked:true,sub:`Pass Level ${h.level}`})).join('');
+  const rare=RARE_HEROES.map(h=>has(h.id)?card(h,{sub:`Beat ${esc(VILLAINS[h.battle-1].name)}`}):card(h,{locked:true,sub:`Beat ${esc(VILLAINS[h.battle-1].name)}`})).join('');
+  const vil=VILLAINS.map(v=>p.beaten[v.k]?card(v,{kind:'villain',sub:'Defeated'}):card(v,{locked:true,sub:`Battle ${v.k}`})).join('');
+  $('#s-collection').innerHTML=`
+    <div class="topbar"><button class="btn white small" data-act="toMap">← Map</button>
+      <div class="titles"><h2>${esc(p.name)}'s heroes</h2><div class="sub">${heroCount(p)} of ${TOTAL_HEROES} collected · ${Object.keys(p.beaten).length} of ${VILLAINS.length} villains defeated</div></div></div>
+    <div class="stack">
+      <div class="panel"><h2 class="sect-title">Hero cards</h2><p class="muted" style="margin-bottom:14px">Pass a level to unlock its hero.</p><div class="cgrid">${lvl}</div></div>
+      <div class="panel"><h2 class="sect-title">Rare heroes</h2><p class="muted" style="margin-bottom:14px">Defeat a villain to unlock a rare hero.</p><div class="cgrid">${rare}</div></div>
+      <div class="panel"><h2 class="sect-title">Villains defeated</h2><div class="cgrid" style="margin-top:14px">${vil}</div></div>
+    </div>`;
+  show('collection');
+}
+
+/* ---------- teacher / parent ---------- */
+let delAsk=null;
+function renderTeacher(){
+  const rows=DB.profiles.map(p=>{
+    const total=p.right+p.wrong,acc=total?Math.round(100*p.right/total):null;
+    const accCls=acc===null?'':acc>=80?'hi':acc>=60?'mid':'lo';
+    const passed=Object.keys(p.passed).length;
+    const n=nextAction(p);
+    const now=n.type==='level'?`Level ${n.L} (Year ${yearOf(n.L)})`:n.type==='battle'?`Battle vs ${VILLAINS[n.k-1].name}`:'Finished';
+    const actions=delAsk===p.id
+      ?`<span>Delete ${esc(p.name)}?</span> <button class="btn red small" data-act="delYes" data-id="${p.id}">Yes, delete</button> <button class="btn white small" data-act="delNo">Keep</button>`
+      :`<label class="muted" for="mv-${p.id}">Move to</label> <select class="input" id="mv-${p.id}" data-id="${p.id}">${[1,2,3,4,5,6].map(y=>`<option value="${y}" ${yearOf(p.unlocked)===y?'selected':''}>Year ${y}</option>`).join('')}</select> <button class="btn white small" data-act="delAsk" data-id="${p.id}">Delete</button>`;
+    return `<tr><td>${esc(p.name)}</td><td>Year ${p.year}</td><td>${now}</td><td class="num">${passed} / 36</td><td class="num">${Object.keys(p.beaten).length} / 12</td><td class="num">${p.heroes.length} / ${TOTAL_HEROES}</td>
+      <td class="num">${acc===null?'–':`<span class="acc ${accCls}">${acc}%</span>`}</td><td class="num">${p.right} / ${total}</td><td>${new Date(p.last).toLocaleDateString()}</td><td>${actions}</td></tr>`;
+  }).join('');
+  $('#s-teacher').innerHTML=`
+    <div class="topbar"><button class="btn white small" data-act="toProfiles">← Players</button>
+      <div class="titles"><h2>Progress page</h2><div class="sub">For teachers and parents. Progress is saved in this browser on this device only.</div></div></div>
+    <div class="panel">
+      <h2 class="sect-title">Players on this device</h2>
+      ${DB.profiles.length?`<div class="twrap"><table><thead><tr><th>Player</th><th>Started in</th><th>Working on</th><th>Levels passed</th><th>Villains beaten</th><th>Heroes</th><th>Accuracy</th><th>Right / answered</th><th>Last played</th><th>Manage</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="muted" style="margin-top:12px">Accuracy: green is 80% or more, yellow is 60–79%, red is under 60%. "Move to" opens all levels up to the start of that year. It never takes away progress.</p>`
+      :'<p class="empty">No players yet.</p>'}
+    </div>`;
+  show('teacher');
+}
+
+/* ---------- events ---------- */
+function goMap(){stopBattle();stopSpeech();closeModal();if(P)renderMap();else renderProfiles();}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t||t.disabled)return;
+  const act=t.dataset.act;
+  switch(act){
+    case 'newPlayer':NP={year:1,color:AV_COLORS[0],err:''};renderNew();setTimeout(()=>{const n=$('#np-name');if(n)n.focus();},0);break;
+    case 'npYear':case 'npColor':{const keep=($('#np-name')||{}).value||'';if(act==='npYear')NP.year=+t.dataset.y;else NP.color=t.dataset.c;renderNew();$('#np-name').value=keep;break;}
+    case 'pickProfile':P=profileById(t.dataset.id);if(P)renderMap();break;
+    case 'toProfiles':stopBattle();closeModal();P=null;delAsk=null;renderProfiles();break;
+    case 'toMap':goMap();break;
+    case 'toCollection':stopBattle();closeModal();renderCollection();break;
+    case 'toTeacher':delAsk=null;renderTeacher();break;
+    case 'play':closeModal();startLevel(+t.dataset.l);break;
+    case 'battle':closeModal();battleIntro(+t.dataset.k);break;
+    case 'ans':answer(+t.dataset.i);break;
+    case 'bans':battleAnswer(+t.dataset.i);break;
+    case 'next':nextQ();break;
+    case 'speak':{const q=(B&&B.running)?B.q:S&&S.q;if(q)speak(q.say);break;}
+    case 'pics':S.picsOn=!S.picsOn;renderPics();break;
+    case 'mute':DB.muted=!DB.muted;save();document.querySelectorAll('[data-act="mute"]').forEach(b=>{b.outerHTML=muteBtn();});break;
+    case 'pickHero':B.heroId=t.dataset.id;document.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===B.heroId));break;
+    case 'startBattle':startBattle();break;
+    case 'quitBattle':goMap();break;
+    case 'delAsk':delAsk=t.dataset.id;renderTeacher();break;
+    case 'delNo':delAsk=null;renderTeacher();break;
+    case 'delYes':DB.profiles=DB.profiles.filter(p=>p.id!==t.dataset.id);if(P&&P.id===t.dataset.id)P=null;delAsk=null;save();renderTeacher();break;
+  }
+});
+document.addEventListener('submit',e=>{if(e.target.id==='npform'){e.preventDefault();createPlayer();}});
+document.addEventListener('change',e=>{
+  const s=e.target;if(s.tagName!=='SELECT'||!s.dataset.id)return;
+  const p=profileById(s.dataset.id);if(!p)return;
+  p.unlocked=Math.max(p.unlocked,yearStart(+s.value));save();renderTeacher();
+});
+document.addEventListener('keydown',e=>{
+  if(!$('#overlay').hidden||e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  const n=+e.key;
+  if(n>=1&&n<=4){
+    if(!$('#s-level').hidden&&$('#fb').hidden)answer(n-1);
+    else if(!$('#s-battle').hidden&&B&&B.running)battleAnswer(n-1);
+  }
+});
+
+renderProfiles();
+</script>
+</body>
+</html>

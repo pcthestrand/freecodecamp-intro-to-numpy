@@ -1,0 +1,29 @@
+# Hero Math Academy
+
+A maths game for primary students (Years 1–6). Open `index.html` in any web browser (iPad, Chromebook or PC). No install is needed.
+
+## How it plays
+
+- **Players**: each student makes a profile with a name, a colour and their school year. They start at the first level for that year, and easier levels stay open for practice.
+- **Levels**: there are 36 levels, 6 per year. Answer 3 questions right to pass a level. A wrong answer shows the right answer and a hint, and the student keeps the stars they already have.
+- **Heroes**: every level passed unlocks a hero card (36 in all).
+- **Villain battles**: after every 3 levels there is a 3-minute speed battle. Each right answer hits the villain, and emptying the health bar wins. Beating a villain unlocks a rare hero (12 in all) and opens the next level. If time runs out, the student can try again straight away or practise first.
+- **Help for young players**: dot pictures for small sums, and a "Read it to me" button that reads the question aloud.
+- **Sound**: sound effects with an on/off button.
+- **Progress page**: for teachers and parents. It shows each player's level, accuracy, heroes and villains beaten. You can also move a player up to a year or delete a profile there.
+
+## Topics by year
+
+| Year | Levels | Topics |
+|------|--------|--------|
+| 1 | 1–6 | Adding and taking away to 20 |
+| 2 | 7–12 | Adding tens, 2-digit ± 1-digit, 2/5/10 times tables and sharing |
+| 3 | 13–18 | Adding and taking away to 100, 3/4/8 tables, adding to 1000 |
+| 4 | 19–24 | 6/7/9 tables, all tables to 12, division facts, 3-digit ±, missing numbers |
+| 5 | 25–30 | × and ÷ by 10/100/1000, 2-digit × 1-digit, dividing, 4-digit ±, teen × teen |
+| 6 | 31–36 | 2-digit × 2-digit, 3-digit × 1-digit, ÷ by 2-digit numbers, order of operations, 5-digit ± |
+
+## Notes
+
+- Progress is saved in the browser on that device. Clearing the browser's site data deletes it.
+- The characters are original cartoon drawings that use the heroes' and villains' names. No official Marvel artwork is used. Keep the game for classroom or home use, not for selling or publishing.

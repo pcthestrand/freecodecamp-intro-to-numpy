@@ -411,68 +411,68 @@ const Q={
 const LV=[];
 const lv=(name,gen)=>LV.push({name,gen});
 const mixOf=(...idx)=>()=>LV[pick(idx)].gen();
-const table=ts=>()=>{const t=pick(ts),n=rnd(1,12);return Math.random()<.5?Q.mul(n,t):Q.mul(t,n);};
+const table=ts=>()=>{const t=pick(ts),n=rnd(3,12);return Math.random()<.5?Q.mul(n,t):Q.mul(t,n);};
 // Year 1
-lv('Adding to 5',()=>{const a=rnd(0,4);return Q.add(a,rnd(1,5-a));});
 lv('Adding to 10',()=>{const a=rnd(1,9);return Q.add(a,rnd(1,10-a));});
-lv('Taking away within 10',()=>{const a=rnd(2,10);return Q.sub(a,rnd(1,a));});
-lv('Adding to 20',()=>{const a=rnd(3,17);return Q.add(a,rnd(2,20-a));});
-lv('Taking away within 20',()=>{const a=rnd(11,20);return Q.sub(a,rnd(2,10));});
+lv('Taking away within 10',()=>{const a=rnd(5,10);return Q.sub(a,rnd(2,a-1));});
+lv('Adding to 20',()=>{const a=rnd(5,15);return Q.add(a,rnd(3,20-a));});
+lv('Taking away within 20',()=>{const a=rnd(12,20);return Q.sub(a,rnd(4,Math.min(12,a-3)));});
+lv('Missing numbers to 20',()=>{const b=rnd(2,10),x=rnd(1,20-b);return {text:`? + ${b} = ${x+b}`,ans:x,op:'?',say:`What plus ${b} equals ${x+b}?`,hint:`Count up from ${b} to ${x+b}. That is ${x} more, because ${x+b} − ${b} = ${x}.`,cands:[x+b+b,x+1,x-1]};});
 lv('Year 1 mix',mixOf(1,2,3,4));
 // Year 2
-lv('Adding tens',()=>{const a=rnd(1,8);return Q.add(a*10,rnd(1,9-a)*10);});
-lv('2-digit add 1-digit',()=>Q.add(rnd(12,89),rnd(3,9)));
-lv('2-digit take away 1-digit',()=>Q.sub(rnd(20,99),rnd(3,9)));
+lv('Adding 2-digit numbers',()=>{const a=rnd(12,70);return Q.add(a,rnd(11,99-a));});
+lv('Taking away 2-digit numbers',()=>{const a=rnd(40,99);return Q.sub(a,rnd(11,a-5));});
 lv('2, 5 & 10 times tables',table([2,5,10]));
-lv('Sharing by 2, 5 & 10',()=>Q.div(rnd(1,12),pick([2,5,10])));
+lv('Sharing by 2, 3, 5 & 10',()=>Q.div(rnd(3,12),pick([2,3,5,10])));
+lv('Adding three numbers',()=>{const a=rnd(3,20),b=rnd(3,20),c=rnd(3,20),ab=a+b;return {text:`${a} + ${b} + ${c} = ?`,ans:ab+c,op:'o',say:`${a} plus ${b} plus ${c}`,hint:`Add two first: ${a} + ${b} = ${ab}, then ${ab} + ${c} = ${ab+c}.`,cands:[ab+c+10,ab+c-10,ab]};});
 lv('Year 2 mix',mixOf(6,7,8,9,10));
 // Year 3
-lv('Adding to 100',()=>{const a=rnd(12,78);return Q.add(a,rnd(11,99-a));});
-lv('Taking away to 100',()=>{const a=rnd(40,99);return Q.sub(a,rnd(11,a-6));});
+lv('Adding 3-digit numbers',()=>{const a=rnd(120,600);return Q.add(a,rnd(105,950-a));});
+lv('Taking away 3-digit numbers',()=>{const a=rnd(300,999);return Q.sub(a,rnd(101,a-50));});
 lv('3, 4 & 8 times tables',table([3,4,8]));
-lv('Dividing by 3, 4 & 8',()=>Q.div(rnd(1,12),pick([3,4,8])));
-lv('Adding to 1000',()=>{const a=rnd(105,800);const b=Math.random()<.5?rnd(1,9)*10:rnd(1,Math.max(1,Math.floor((999-a)/100)))*100;return Q.add(a,b);});
+lv('Dividing by 3, 4 & 8',()=>Q.div(rnd(3,12),pick([3,4,8])));
+lv('2-digit × 1-digit',()=>Q.mul(rnd(12,40),rnd(2,5)));
 lv('Year 3 mix',mixOf(12,13,14,15,16));
 // Year 4
-lv('6, 7 & 9 times tables',table([6,7,9]));
-lv('All times tables to 12',()=>Q.mul(rnd(2,12),rnd(2,12)));
-lv('Division facts to 12',()=>Q.div(rnd(2,12),rnd(2,12)));
-lv('3-digit adding',()=>{const a=rnd(120,650);return Q.add(a,rnd(110,980-a));});
-lv('3-digit taking away',()=>{const a=rnd(300,999);return Q.sub(a,rnd(101,a-60));});
+lv('All times tables to 12',()=>Q.mul(rnd(3,12),rnd(3,12)));
+lv('Division facts to 12',()=>Q.div(rnd(3,12),rnd(3,12)));
+lv('4-digit adding',()=>{const a=rnd(1200,6000);return Q.add(a,rnd(1100,9800-a));});
+lv('4-digit taking away',()=>{const a=rnd(3000,9999);return Q.sub(a,rnd(1001,a-500));});
+lv('3-digit × 1-digit',()=>Q.mul(rnd(101,400),rnd(2,6)));
 lv('Missing numbers',()=>{
   const t=rnd(0,2);
-  if(t===0){const b=rnd(6,40),x=rnd(5,60);return {text:`? + ${b} = ${x+b}`,ans:x,op:'?',say:`What plus ${b} equals ${x+b}?`,hint:`Use the opposite: ${x+b} − ${b} = ${x}.`,cands:[x+2*b,x+1,x-1,x+10]};}
-  if(t===1){const b=rnd(3,12),x=rnd(2,12);return {text:`? × ${b} = ${x*b}`,ans:x,op:'?',say:`What times ${b} equals ${x*b}?`,hint:`Use the opposite: ${x*b} ÷ ${b} = ${x}.`,cands:[x*b-b,x+1,x-1,x+2]};}
-  const a=rnd(30,99),x=rnd(5,a-5);return {text:`${a} − ? = ${a-x}`,ans:x,op:'?',say:`${a} take away what equals ${a-x}?`,hint:`Count up from ${a-x} to ${a}: ${a} − ${a-x} = ${x}.`,cands:[a+(a-x),x+1,x-1,x+10]};
+  if(t===0){const b=rnd(25,150),x=rnd(20,200);return {text:`? + ${b} = ${x+b}`,ans:x,op:'?',say:`What plus ${b} equals ${x+b}?`,hint:`Use the opposite: ${x+b} − ${b} = ${x}.`,cands:[x+2*b,x+1,x-1,x+10]};}
+  if(t===1){const b=rnd(3,12),x=rnd(3,12);return {text:`? × ${b} = ${x*b}`,ans:x,op:'?',say:`What times ${b} equals ${x*b}?`,hint:`Use the opposite: ${x*b} ÷ ${b} = ${x}.`,cands:[x*b-b,x+1,x-1,x+2]};}
+  const a=rnd(200,999),x=rnd(25,a-50);return {text:`${a} − ? = ${a-x}`,ans:x,op:'?',say:`${a} take away what equals ${a-x}?`,hint:`Count up from ${a-x} to ${a}: ${a} − ${a-x} = ${x}.`,cands:[a+(a-x),x+1,x-1,x+10]};
 });
 // Year 5
 lv('× and ÷ by 10, 100, 1000',()=>{
-  const m=pick([10,100,1000]),z=String(m).length-1,pl=z===1?'place':'places',a=rnd(2,99);
+  const m=pick([10,100,1000]),z=String(m).length-1,pl=z===1?'place':'places',a=rnd(12,999);
   if(Math.random()<.65){const q=Q.mul(a,m);q.hint=`× ${fmt(m)} moves every digit ${z} ${pl} to the left: ${a} becomes ${fmt(a*m)}.`;q.cands=[a*m*10,a*m/10,a*m*100];return q;}
   const q=Q.div(a,m);q.hint=`÷ ${fmt(m)} moves every digit ${z} ${pl} to the right: ${fmt(a*m)} becomes ${a}.`;q.cands=[a*10,a*100,a+m];return q;
 });
-lv('2-digit × 1-digit',()=>Q.mul(rnd(12,99),rnd(3,9)));
-lv('Dividing bigger numbers',()=>Q.div(rnd(14,99),rnd(3,9)));
-lv('4-digit add & take away',()=>{
-  if(Math.random()<.5){const a=rnd(1200,6000);return Q.add(a,rnd(1100,9800-a));}
-  const a=rnd(3000,9999);return Q.sub(a,rnd(1001,a-500));
-});
-lv('Multiplying teen numbers',()=>Q.mul(rnd(11,19),rnd(11,19)));
-lv('Year 5 mix',mixOf(24,25,26,27,28));
-// Year 6
+lv('3-digit × 1-digit',()=>Q.mul(rnd(120,999),rnd(3,9)));
+lv('Dividing 3-digit numbers',()=>Q.div(rnd(21,150),rnd(3,9)));
 lv('2-digit × 2-digit',()=>Q.mul(rnd(21,99),rnd(12,39)));
-lv('3-digit × 1-digit',()=>Q.mul(rnd(105,999),rnd(3,9)));
-lv('Dividing by 2-digit numbers',()=>Q.div(rnd(3,25),rnd(11,25)));
-lv('Order of operations',()=>{
-  const t=rnd(0,3),b=rnd(2,9),c=rnd(2,9);
-  if(t===0){const a=rnd(2,20);return {text:`${a} + ${b} × ${c} = ?`,ans:a+b*c,op:'o',hint:`Do × before +: ${b} × ${c} = ${b*c}, then ${a} + ${b*c} = ${a+b*c}.`,cands:[(a+b)*c,a+b+c]};}
-  if(t===1){const a=rnd(2,12);return {text:`(${a} + ${b}) × ${c} = ?`,ans:(a+b)*c,op:'o',say:`${a} plus ${b} in brackets, times ${c}`,hint:`Brackets first: ${a} + ${b} = ${a+b}, then ${a+b} × ${c} = ${(a+b)*c}.`,cands:[a+b*c,a*b+c]};}
-  if(t===2){const a=rnd(2,9),d=rnd(1,a*b-1);return {text:`${a} × ${b} − ${d} = ?`,ans:a*b-d,op:'o',hint:`Do × first: ${a} × ${b} = ${a*b}, then ${a*b} − ${d} = ${a*b-d}.`,cands:[a*b+d,b>d?a*(b-d):a+b-d]};}
-  const a=rnd(b*c+1,b*c+40);return {text:`${a} − ${b} × ${c} = ?`,ans:a-b*c,op:'o',hint:`Do × before −: ${b} × ${c} = ${b*c}, then ${a} − ${b*c} = ${a-b*c}.`,cands:[(a-b)*c,a-b-c]};
-});
-lv('Big numbers',()=>{
+lv('5-digit add & take away',()=>{
   if(Math.random()<.5){const a=rnd(10000,60000);return Q.add(a,rnd(1000,39000));}
   const a=rnd(30000,99999);return Q.sub(a,rnd(1000,a-1000));
+});
+lv('Year 5 mix',mixOf(24,25,26,27,28));
+// Year 6
+lv('3-digit × 2-digit',()=>Q.mul(rnd(101,499),rnd(12,49)));
+lv('4-digit ÷ 1-digit',()=>Q.div(rnd(120,999),rnd(3,9)));
+lv('Dividing by 2-digit numbers',()=>Q.div(rnd(12,60),rnd(11,30)));
+lv('Order of operations',()=>{
+  const t=rnd(0,3),b=rnd(3,12),c=rnd(3,12);
+  if(t===0){const a=rnd(10,60);return {text:`${a} + ${b} × ${c} = ?`,ans:a+b*c,op:'o',hint:`Do × before +: ${b} × ${c} = ${b*c}, then ${a} + ${b*c} = ${a+b*c}.`,cands:[(a+b)*c,a+b+c]};}
+  if(t===1){const a=rnd(5,20);return {text:`(${a} + ${b}) × ${c} = ?`,ans:(a+b)*c,op:'o',say:`${a} plus ${b} in brackets, times ${c}`,hint:`Brackets first: ${a} + ${b} = ${a+b}, then ${a+b} × ${c} = ${(a+b)*c}.`,cands:[a+b*c,a*b+c]};}
+  if(t===2){const a=rnd(3,12),d=rnd(5,40);return {text:`${a} × ${b} + ${c} × ${d} = ?`,ans:a*b+c*d,op:'o',hint:`Do both × first: ${a} × ${b} = ${a*b} and ${c} × ${d} = ${c*d}. Then ${a*b} + ${c*d} = ${a*b+c*d}.`,cands:[(a*b+c)*d,a*b+c+d]};}
+  const a=rnd(b*c+10,b*c+120);return {text:`${a} − ${b} × ${c} = ?`,ans:a-b*c,op:'o',hint:`Do × before −: ${b} × ${c} = ${b*c}, then ${a} − ${b*c} = ${a-b*c}.`,cands:[(a-b)*c,a-b-c]};
+});
+lv('6-digit add & take away',()=>{
+  if(Math.random()<.5){const a=rnd(100000,600000);return Q.add(a,rnd(10000,399000));}
+  const a=rnd(300000,999999);return Q.sub(a,rnd(10000,a-10000));
 });
 lv('Year 6 mix',mixOf(30,31,32,33,34));
 
@@ -673,7 +673,7 @@ function renderMap(){
   const cy=n.type==='level'?yearOf(n.L):n.type==='battle'?yearOf(n.k*3):6;
   if(cy>1){const el=$('#year-'+cy);if(el)el.scrollIntoView({block:'start'});}
 }
-const YEAR_TOPICS=['Adding and taking away to 20','Tens, 2-digit numbers, the 2, 5 and 10 times tables','Numbers to 1000, the 3, 4 and 8 times tables','All times tables, 3-digit numbers, missing numbers','Bigger multiplying and dividing, 4-digit numbers','Long multiplying, dividing by 2-digit numbers, order of operations'];
+const YEAR_TOPICS=['Adding and taking away to 20, missing numbers','2-digit adding and taking away, 2, 3, 5 and 10 tables, adding three numbers','3-digit numbers, the 3, 4 and 8 times tables, 2-digit × 1-digit','All times tables, 4-digit numbers, 3-digit × 1-digit, missing numbers','× and ÷ by 10/100/1000, 2-digit × 2-digit, 5-digit numbers','3-digit × 2-digit, long division, order of operations, 6-digit numbers'];
 function levelNode(p,L,n){
   const done=!!p.passed[L],open=L<=p.unlocked,cur=n.type==='level'&&n.L===L;
   const cls=['node',done?'done':'',open?'':'locked',cur?'current':''].join(' ');

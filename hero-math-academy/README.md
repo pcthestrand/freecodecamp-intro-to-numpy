@@ -16,12 +16,12 @@ A maths game for primary students (Years 1–6). Open `index.html` in any web br
 
 | Year | Levels | Topics |
 |------|--------|--------|
-| 1 | 1–6 | Adding and taking away to 20 |
-| 2 | 7–12 | Adding tens, 2-digit ± 1-digit, 2/5/10 times tables and sharing |
-| 3 | 13–18 | Adding and taking away to 100, 3/4/8 tables, adding to 1000 |
-| 4 | 19–24 | 6/7/9 tables, all tables to 12, division facts, 3-digit ±, missing numbers |
-| 5 | 25–30 | × and ÷ by 10/100/1000, 2-digit × 1-digit, dividing, 4-digit ±, teen × teen |
-| 6 | 31–36 | 2-digit × 2-digit, 3-digit × 1-digit, ÷ by 2-digit numbers, order of operations, 5-digit ± |
+| 1 | 1–6 | Adding to 10 and 20, taking away within 20, missing numbers (? + 4 = 11) |
+| 2 | 7–12 | 2-digit adding and taking away, 2/5/10 times tables, sharing by 2/3/5/10, adding three numbers |
+| 3 | 13–18 | 3-digit adding and taking away, 3/4/8 tables and dividing, 2-digit × 1-digit |
+| 4 | 19–24 | All tables to 12, division facts, 4-digit adding and taking away, 3-digit × 1-digit, missing numbers |
+| 5 | 25–30 | × and ÷ by 10/100/1000, 3-digit × 1-digit, dividing 3-digit numbers, 2-digit × 2-digit, 5-digit ± |
+| 6 | 31–36 | 3-digit × 2-digit, 4-digit ÷ 1-digit, ÷ by 2-digit numbers, order of operations, 6-digit ± |
 
 ## Notes
 
